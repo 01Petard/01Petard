@@ -178,10 +178,15 @@
   <img src="https://img.shields.io/badge/-MySQL-4479A1?logo=MySQL&logoColor=FFF&style=flat-square" alt="MySQL" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-MariaDB-003545?logo=MariaDB&logoColor=FFF&style=flat-square" alt="MariaDB" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-PostgreSQL-4169E1?logo=PostgreSQL&logoColor=FFF&style=flat-square" alt="PostgreSQL" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-pgvector-336791?logo=PostgreSQL&logoColor=FFF&style=flat-square" alt="pgvector" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-TimescaleDB-FDB515?logo=timescale&logoColor=000&style=flat-square" alt="TimescaleDB" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-ClickHouse-FFCC01?logo=clickhouse&logoColor=000&style=flat-square" alt="ClickHouse" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-TDengine-1B75BC?style=flat-square" alt="TDengine" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-Oracle-F80000?logo=Oracle&logoColor=FFF&style=flat-square" alt="Oracle" style="display: inline-block;" />&nbsp;
   <!-- <img src="https://img.shields.io/badge/-Microsoft%20SQL%20Server-CC2927?logo=Microsoft-SQL-Server&logoColor=FFF&style=flat-square" alt="Microsoft SQL Server" style="display: inline-block;" />&nbsp; -->
   <img src="https://img.shields.io/badge/-Redis-DC382D?logo=Redis&logoColor=FFF&style=flat-square" alt="Redis" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-MongoDB-47A248?logo=MongoDB&logoColor=FFF&style=flat-square" alt="MongoDB" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Milvus-00A1EA?logo=milvus&logoColor=FFF&style=flat-square" alt="Milvus" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-Solr-D9411E?logo=Apache-Solr&logoColor=FFF&style=flat-square" alt="Solr" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-ElasticSearch-005571?logo=ElasticSearch&logoColor=FFF&style=flat-square" alt="ElasticSearch" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-Liquibase-2962FF?logo=Liquibase&logoColor=FFF&style=flat-square" alt="Liquibase" style="display: inline-block;" />&nbsp;
@@ -195,6 +200,8 @@
   <img src="https://img.shields.io/badge/Apache%20Flink-E6526F?logo=apacheflink&logoColor=fff&style=flat-square" alt="Apache Flink" />&nbsp;
   <img src="https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&logoColor=fff&style=flat-square" alt="Apache Spark" />&nbsp;
   <img src="https://img.shields.io/badge/MQTT-660066?logo=mqtt&logoColor=fff&style=flat-square" alt="MQTT" />&nbsp;
+  <img src="https://img.shields.io/badge/-DolphinScheduler-1C7ED6?logo=apachedolphinscheduler&logoColor=FFF&style=flat-square" alt="DolphinScheduler" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/Apache%20Airflow-017CEE?logo=apacheairflow&logoColor=fff&style=flat-square" alt="Apache Airflow" style="display: inline-block;" />&nbsp;
 </p>
 
 <h3>DevOps & クラウドネイティブ</h3>
@@ -212,6 +219,7 @@
   <img src="https://img.shields.io/badge/-VMware-607078?logo=VMware&logoColor=FFF&style=flat-square" alt="VMware" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-Prometheus-E6522C?logo=Prometheus&logoColor=FFF&style=flat-square" alt="Prometheus" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-Grafana-F46800?logo=Grafana&logoColor=FFF&style=flat-square" alt="Grafana" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-OpenTelemetry-425CC7?logo=opentelemetry&logoColor=FFF&style=flat-square" alt="OpenTelemetry" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-Ansible-EE0000?logo=Ansible&logoColor=FFF&style=flat-square" alt="Ansible" style="display: inline-block;" />&nbsp;
 </p>
 
@@ -235,6 +243,17 @@
   <img src="https://img.shields.io/badge/-Intellij%20IDEA-000000?logo=Intellij-IDEA&logoColor=FFF&style=flat-square" alt="Intellij IDEA" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-PyCharm-21D789?logo=PyCharm&logoColor=000&style=flat-square" alt="PyCharm" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/-Cursor-000000?logo=Cursor&logoColor=FFF&style=flat-square" alt="Cursor" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Claude-D97757?logo=claude&logoColor=FFF&style=flat-square" alt="Claude" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-LangChain-1C3C3C?logo=langchain&logoColor=FFF&style=flat-square" alt="LangChain" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Dify-1C64F2?logo=dify&logoColor=FFF&style=flat-square" alt="Dify" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-n8n-EA4B71?logo=n8n&logoColor=FFF&style=flat-square" alt="n8n" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Hugging%20Face-FFD21D?logo=huggingface&logoColor=000&style=flat-square" alt="Hugging Face" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Tailscale-242424?logo=tailscale&logoColor=FFF&style=flat-square" alt="Tailscale" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Zsh-F15A24?logo=zsh&logoColor=FFF&style=flat-square" alt="Zsh" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Starship-DD0B78?logo=starship&logoColor=FFF&style=flat-square" alt="Starship" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/pnpm-F69220?logo=pnpm&logoColor=white&style=flat-square" alt="pnpm" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-uv-7C3AED?logo=uv&logoColor=FFF&style=flat-square" alt="uv" style="display: inline-block;" />&nbsp;
+  <img src="https://img.shields.io/badge/-Playwright-2EAD33?style=flat-square" alt="Playwright" style="display: inline-block;" />&nbsp;
   <!-- <img src="https://img.shields.io/badge/VS%20Code-007ACC?logo=visual-studio-code&logoColor=white&style=flat-square" alt="VS Code" style="display: inline-block;" />&nbsp; -->
   <img src="https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black&style=flat-square" alt="Linux" style="display: inline-block;" />&nbsp;
   <img src="https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white&style=flat-square" alt="macOS" style="display: inline-block;" />&nbsp;
