@@ -18,7 +18,8 @@
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/developer.svg" height="225px" />
     <img src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" alt="Coding" />
   </picture>
-  <p>Hi, I'm Xiaohuang. I love programming, gadgets, and gaming.<br/>I build backend systems, AI applications and tools for everyday use.</p>
+  <p>Hi, I'm Xiaohuang. I love programming, gadgets, and gaming.<br/>I'm passionate about software engineering and internet technology, and I aspire to become a great developer.</p>
+  <p><em>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</em></p>
   <p>
     <a href="https://www.bugstack.top/"><img src="https://img.shields.io/badge/Website-Blog-E3023A?logo=rss&logoColor=FFF&style=flat-square" alt="Blog" /></a>&nbsp;
     <a href="https://doc.bugstack.top/"><img src="https://img.shields.io/badge/Doc-Knowledge%20Base-blue?logo=gitbook&logoColor=FFF&style=flat-square" alt="Knowledge Base" /></a>&nbsp;

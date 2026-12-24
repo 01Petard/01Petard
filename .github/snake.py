@@ -31,8 +31,8 @@ for y, name in enumerate(["Mon", "Wed", "Fri"]):
     labels.append(f'<text x="-7" y="{28+32*y}" text-anchor="end">{name}</text>')
 
 for suffix, ink, snake, palette in [
-    ("", "#59636e", "#7044cf", "#eff2f5 #aceebb #4ac26b #2da44e #116329"),
-    ("-dark", "#9198a1", "#ba9dff", "#151b23 #033a16 #196c2e #2ea043 #56d364"),
+    ("", "#59636e", "#7044cf", "#ebedf0 #99f6e4 #5eead4 #21bfa8 #0f766e"),
+    ("-dark", "#9198a1", "#ba9dff", "#161b22 #134e4a #0f766e #14b8a6 #5eead4"),
 ]:
     path = Path(sys.argv[1]) / f"snake{suffix}.svg"
     source = path.read_text()
@@ -47,7 +47,7 @@ for suffix, ink, snake, palette in [
 <desc>GitHub contributions · snake path by Platane/snk</desc>
 <style>
 :root{{{colors}}}
-.s{{fill:none;stroke:{snake};stroke-width:2.4;animation:36s linear infinite}}
+.s{{fill:none;stroke:{snake};stroke-width:2.4;animation:60s linear infinite}}
 {motion}
 @media (prefers-reduced-motion:reduce){{.s{{display:none}}}}
 </style>
