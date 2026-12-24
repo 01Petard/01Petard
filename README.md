@@ -43,7 +43,7 @@
       <img src="https://img.shields.io/badge/Social-Bilibili-ff69b4?logo=bilibili&logoColor=FFF&style=flat-square" alt="Bilibili" />
     </a>&emsp;
     <!-- visitor -->
-    <img src="https://komarev.com/ghpvc/?username=01Petard&label=Views&color=orange&style=flat-square" alt="Profile views" />&emsp;
+    <img src="https://img.shields.io/badge/-Views-555?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDVDNyA1IDIuNyA4LjEgMSAxMmMxLjcgMy45IDYgNyAxMSA3czkuMy0zLjEgMTEtN2MtMS43LTMuOS02LTctMTEtN3ptMCAxMS41YTQuNSA0LjUgMCAxIDEgMC05IDQuNSA0LjUgMCAwIDEgMCA5em0wLTdhMi41IDIuNSAwIDEgMCAwIDUgMi41IDIuNSAwIDAgMCAwLTV6Ii8+PC9zdmc+&logoColor=FFF&style=flat-square" alt="" /><img src="https://komarev.com/ghpvc/?username=01Petard&label=&color=orange&style=flat-square" alt="Profile views" />&emsp;
 <table>
       <tr>
         <td>
