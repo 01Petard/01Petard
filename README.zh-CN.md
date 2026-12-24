@@ -1,4 +1,4 @@
-<div align="center"> 
+<div align="center">
   <!-- 顶部图 -->
   <img width=100% src="./img/header_colorful.svg" alt="头部图" />
   <p align="center">
@@ -10,55 +10,30 @@
     &nbsp;·&nbsp;
     <a href="./README.ja.md">日本語</a>
   </p>
-  <!-- dynamic typing effect 动态打字效果 -->
-  <div>
-    <a href="https://github.com/01Petard">
-      <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&pause=1000&width=435&lines=System.out.println(%22Hello%2C%20World!%22);" />
-    </a>
-  </div>
+
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;pause=1600&amp;color=9177E3&amp;center=true&amp;vCenter=true&amp;width=460&amp;lines=System.out.println(%22Hello%2C+World!%22)%3B;Software+Developer;Building+AI+applications;Creating+independent+tools" alt="Hello, World! · Software Developer" />
+  <br/>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" />
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/developer.svg" height="225px" />
-    <img src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" />
+    <img src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" alt="Coding" />
   </picture>
-  
-  <!-- for beauty 留个空行 -->
-  <div>&nbsp;</div>
-  
-  <!-- profile logo 个人资料徽标 -->
-  <div>
-    <a href="https://www.bugstack.top/">
-      <img src="https://img.shields.io/badge/Website-博客-E3023A?logo=rss&logoColor=FFF&style=flat-square" alt="博客" />
-    </a>&emsp;
-    <a href="https://doc.bugstack.top/">
-      <img src="https://img.shields.io/badge/Doc-知识库-blue?logo=gitbook&logoColor=FFF&style=flat-square" alt="知识库" />
-    </a>&emsp;
-    <a href="https://fav.bugstack.top/">
-      <img src="https://img.shields.io/badge/Favorite-收藏夹-ffd542?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYgMmgxMnYyMGwtNi00LjVMNiAyMlYyeiIvPjwvc3ZnPg==&style=flat-square" alt="收藏夹" />
-    </a>&emsp;
-    <a href="https://cdn.jsdelivr.net/gh/01Petard/imageURL@main/img/wechat.jpg">
-      <img src="https://img.shields.io/badge/Contact-微信-07c160?logo=wechat&logoColor=FFF&style=flat-square" alt="微信" />
-    </a>&emsp;
-    <a href="https://space.bilibili.com/12764212">
-      <img src="https://img.shields.io/badge/Social-B站-ff69b4?logo=bilibili&logoColor=FFF&style=flat-square" alt="B站" />
-    </a>&emsp;
-    <!-- visitor -->
-    <img src="https://img.shields.io/badge/-Views-555?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDVDNyA1IDIuNyA4LjEgMSAxMmMxLjcgMy45IDYgNyAxMSA3czkuMy0zLjEgMTEtN2MtMS43LTMuOS02LTctMTEtN3ptMCAxMS41YTQuNSA0LjUgMCAxIDEgMC05IDQuNSA0LjUgMCAwIDEgMCA5em0wLTdhMi41IDIuNSAwIDEgMCAwIDUgMi41IDIuNSAwIDAgMCAwLTV6Ii8+PC9zdmc+&logoColor=FFF&style=flat-square" alt="" /><img src="https://komarev.com/ghpvc/?username=01Petard&label=&color=orange&style=flat-square" alt="访问量统计" />&emsp;
-<table>
-      <tr>
-        <td>
-          <h3>🤺 About Me</h3>
-          <img align="right" width="80" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/jobs.png" />
-          <p>&emsp;&emsp;嗨，你好，我是小黄同学。热爱编程、数码、游戏。</p>
-          <p>&emsp;&emsp;热爱软件工程和 IT 互联网事业，希望能成为一名优秀的开发者。</p>
-          <p>&emsp;&emsp;我们正在让这个世界变得更加美好，通过代码的重复使用和延展构建完美体系。</p>
-          <p>&emsp;&emsp;<strong>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</strong></p>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <h3>🏢 Work Experience</h3>
-          <ul>
+  <p>嗨，你好，我是小黄同学。热爱编程、数码、游戏。<br/>我做后端架构和 AI 应用，也喜欢把日常的小需求做成工具。</p>
+  <p>
+    <a href="https://www.bugstack.top/"><img src="https://img.shields.io/badge/Website-博客-E3023A?logo=rss&logoColor=FFF&style=flat-square" alt="博客" /></a>&nbsp;
+    <a href="https://doc.bugstack.top/"><img src="https://img.shields.io/badge/Doc-知识库-blue?logo=gitbook&logoColor=FFF&style=flat-square" alt="知识库" /></a>&nbsp;
+    <a href="https://fav.bugstack.top/"><img src="https://img.shields.io/badge/Favorite-收藏夹-ffd542?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYgMmgxMnYyMGwtNi00LjVMNiAyMlYyeiIvPjwvc3ZnPg==&style=flat-square" alt="收藏夹" /></a>&nbsp;
+    <a href="https://cdn.jsdelivr.net/gh/01Petard/imageURL@main/img/wechat.jpg"><img src="https://img.shields.io/badge/Contact-微信-07c160?logo=wechat&logoColor=FFF&style=flat-square" alt="微信" /></a>&nbsp;
+    <a href="https://space.bilibili.com/12764212"><img src="https://img.shields.io/badge/Social-B站-ff69b4?logo=bilibili&logoColor=FFF&style=flat-square" alt="B站" /></a>&nbsp;
+    <a href="https://git.bugstack.top/u/01Petard"><img src="https://img.shields.io/badge/Projects-GitGalaxy-7F68DE?logo=github&logoColor=white&style=flat-square" alt="GitGalaxy" /></a>&nbsp;
+    <img src="./img/views.svg" alt="" /><img src="https://komarev.com/ghpvc/?username=01Petard&amp;label=Views&amp;color=orange&amp;style=flat-square" alt="访问量统计" />
+  </p>
+</div>
+
+<details>
+<summary>🏢 <strong>工作经历</strong></summary>
+
+<ul>
             <img align="right" width="68" src="https://cdn.jsdelivr.net/gh/01Petard/imageURL@main/img/202608111122092.png" />
             <li>
               <a href="http://ibj.zju.edu.cn/">浙江大学滨江研究院</a> &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; 📌 2026.04 —— now
@@ -105,27 +80,55 @@
               </ul>
             </li>
           </ul>
-        </td>
-      </tr>
-    </table>
-  </div>
 
+</details>
 
-<!-- ########################################## 分割 ########################################## -->
-<img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" />
+<p align="center">
+  <a href="https://git.bugstack.top/u/01Petard"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./github-metrics/galaxy-dark.svg" />
+    <img width="100%" src="./github-metrics/galaxy.svg" alt="GitGalaxy · 01Petard" />
+  </picture></a>
+</p>
 
-<!-- for beauty 留个空行 -->
+<img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" alt="" />
 
-<div>&nbsp;</div>
+## 🚀 精选项目
 
-<div align="center" >
-  <!--  skill badge 技能徽章 --> 
-</div>
+<!-- projects -->
+<table>
+<tr><td width="50%"><a href="https://github.com/01Petard/GitGalaxy"><strong>GitGalaxy ↗</strong></a><p>交互式代码星图与开发时间轴</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/CodePrism"><strong>CodePrism ↗</strong></a><p>本地 AI 代码评审与行内批注</p><sub>Java · 2026‑12‑17</sub></td></tr>
+<tr><td width="50%"><a href="https://github.com/01Petard/Apple-Music-Uploader"><strong>Apple Music Uploader ↗</strong></a><p>将本地歌曲上传到 Apple Music 云端资料库</p><sub>Swift · ★ 1 · 2026‑12‑21</sub></td><td width="50%"><a href="https://github.com/01Petard/TrackFit"><strong>TrackFit ↗</strong></a><p>记录身体变化与日常习惯</p><sub>TypeScript · 2026‑12‑22</sub></td></tr>
+<tr><td width="50%"><a href="https://github.com/01Petard/FocusMask"><strong>FocusMask ↗</strong></a><p>浏览网页时遮挡敏感图片和视频</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/Backflow"><strong>Backflow ↗</strong></a><p>个人与小团队的需求和待办协作</p><sub>Vue · 2026‑12‑18</sub></td></tr>
+</table>
+<!-- /projects -->
 
-<div align="center" >
-  <!--  skill badge 技能徽章 --> 
-</div>
-<h3>编程语言</h3>
+<p align="right"><a href="https://git.bugstack.top/u/01Petard">浏览全部项目 ↗</a></p>
+
+## 📊 开发足迹
+
+<p align="center">
+  <img width="100%" src="./github-metrics/activity-graph.svg" alt="GitHub activity" />
+  <img width="49%" src="./github-metrics/base.svg" alt="GitHub metrics" />
+  <img width="49%" src="./github-metrics/isocalendar.fullyear.svg" alt="3D contribution calendar" />
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/Repo-github_dark.svg" /><img width="410" src="./github-metrics/Repo-github.svg" alt="Top languages by repository" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/Commit-github_dark.svg" /><img width="410" src="./github-metrics/Commit-github.svg" alt="Top languages by commit" /></picture>
+</p>
+
+<!-- habits -->
+<!-- /habits -->
+
+## 🛠️ 技术栈
+
+<p align="center">
+  <a href="https://github.com/tandpfun/skill-icons"><img width="540" src="./img/skills.svg" alt="Java, Spring, Python, Go, Rust, Swift, TypeScript, Vue, Node.js, PostgreSQL, Redis, Docker, Kubernetes, Linux, Git, GitHub" /></a>
+</p>
+
+<details>
+<summary><strong>编程语言</strong></summary>
+
 <p>
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=flat-square" alt="JavaScript Badge"/>&nbsp;
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff&style=flat-square" alt="TypeScript Badge"/>&nbsp;
@@ -138,7 +141,11 @@
   <!-- <img src="https://img.shields.io/badge/-Lua-2C2D72?&logo=Lua&logoColor=FFF&style=flat-square" alt="Lua" style="display: inline-block;" />&nbsp; -->
 </p>
 
-<h3>前端 & 后端</h3>
+</details>
+
+<details>
+<summary><strong>前端 & 后端</strong></summary>
+
 <p>
 <img src="https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=FFF&style=flat-square" alt="Node.js Badge"/>&nbsp;
 <img src="https://img.shields.io/badge/-NPM-CB3837?logo=npm&logoColor=FFF&style=flat-square" alt="NPM" style="display: inline-block;" />&nbsp;
@@ -188,7 +195,11 @@
 <!-- <img src="https://img.shields.io/badge/-JustAuth-82C5D5?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAC1lBMVEUAAAAfluUXhecdkuUhm+QajeYgl+UkouMineQoqeMmpuMlouQhnOQhm+QXhuYdkuUkouMkouMjoOMWg+cSeugmpeMmpuMlo+Mhm+QkouMckOUelOUpq+IkouMReucpq+IoqeMReegReugjoOMinuQnp+MkoeMXhecgmeQlo+Mnp+MSeugfl+UjnuQQeOgeleUfleUjn+QlpOMUf+ckoeMReOginuQnp+MSe+chm+QmpOMoquIQd+gkoOMnp+MajeYUgOcinuQajeUlo+MhmuQkoOQkoeMQd+gfl+QinuQQdugkoeMoqeIVgecQdegWg+cTfechmuQhm+QQd+gbj+UQeOghm+QlpOMjn+Qlo+MYh+YXheYQdugmpeMPdegQd+gkoeMko+MbjuUlpeMWg+YZiuYgmeQpquIReecUfucQdugWhOYmpOMhnOQlo+MkoeMQd+geleQTfecjn+Mpq+IZiuYhnOQTfOcfluQnqOMZieYkoeMpq+IWg+cdkuUmpuMhmuQYieYjn+MmpOMWhOcgmuQfleQoqeIckeUhm+QTfOcXhuYlpOMgmOQWheYQdegTfuceleQhm+QdkuUbjuYkouMZieYelOUQd+gnqeIlo+MZi+YpquIXheYSe+gUfucQdugTfecoqeIdkuUUf+celOQkoOMdkuUTfOcckOUdkuUnqOIQd+ggmOQTfOcnp+Mai+YajOUpquIhmuQpq+Icj+UnqOMkoeMlouMZieYhm+QjnuMfmOQpquIQdegReOgbjuUhm+QQdugSeucYhuYTfOcYhuYbjuUVgecXheYmpuMjoOMjneMgmOQlo+Mhm+QnqOIhmuQfluQbjeUeleQlouMkouMdkuUZiOYcj+Uai+YckOUinuQoqeIUf+celOUnp+IWhOYoquIYh+YVgOcSfOcWg+YVgucTfeclpOMZiuYYhuYReecXheYRd+gSeucVgOYUgOd2RQ+cAAAAynRSTlMABxELCQQNek6ONSwd697Rx8CBbEI8Ghf79Ozr6uPh4NmslJSRh4eFbWljXUA5NTEnIyEXFPz79/Py8uzr6Obi29nY087Mw8CxrKCdm5qYjIN4c21saF9bQj46MzAwJx78+/r6+fj49/by8Ozs5d7e29vX08rGxcO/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&logoColor=000&style=flat-square" alt="JustAuth" style="display: inline-block;" />&nbsp; -->
 </p>
 
-<h3>数据库 & 存储</h3>
+</details>
+
+<details>
+<summary><strong>数据库 & 存储</strong></summary>
+
 <p>
 <img src="https://img.shields.io/badge/-MySQL-4479A1?logo=MySQL&logoColor=FFF&style=flat-square" alt="MySQL" style="display: inline-block;" />&nbsp;
 <img src="https://img.shields.io/badge/-MariaDB-003545?logo=MariaDB&logoColor=FFF&style=flat-square" alt="MariaDB" style="display: inline-block;" />&nbsp;
@@ -212,7 +223,11 @@
 <!-- <img src="https://img.shields.io/badge/-Microsoft%20SQL%20Server-CC2927?logo=Microsoft-SQL-Server&logoColor=FFF&style=flat-square" alt="Microsoft SQL Server" style="display: inline-block;" />&nbsp; -->
 </p>
 
-<h3>消息 & 流处理</h3>
+</details>
+
+<details>
+<summary><strong>消息 & 流处理</strong></summary>
+
 <p>
 <img src="https://img.shields.io/badge/-RabbitMQ-FF6600?logo=RabbitMQ&logoColor=FFF&style=flat-square" alt="RabbitMQ" style="display: inline-block;" />&nbsp;
 <img src="https://img.shields.io/badge/-RocketMQ-D77310?logo=Apache-RocketMQ&logoColor=FFF&style=flat-square" alt="RocketMQ" style="display: inline-block;" />&nbsp;
@@ -225,7 +240,11 @@
 <img src="https://img.shields.io/badge/Apache%20Airflow-017CEE?logo=apacheairflow&logoColor=fff&style=flat-square" alt="Apache Airflow" style="display: inline-block;" />&nbsp;
 </p>
 
-<h3>DevOps & 云原生</h3>
+</details>
+
+<details>
+<summary><strong>DevOps & 云原生</strong></summary>
+
 <p>
 <img src="https://img.shields.io/badge/-GitHub%20Actions-2088FF?logo=GitHub-Actions&logoColor=FFF&style=flat-square" alt="GitHub Actions" style="display: inline-block;" />&nbsp;
 <img src="https://img.shields.io/badge/-Jenkins-D24939?logo=Jenkins&logoColor=FFF&style=flat-square" alt="Jenkins" style="display: inline-block;" />&nbsp;
@@ -248,7 +267,11 @@
   <img src="https://img.shields.io/badge/-Sentry-362D59?logo=sentry&logoColor=FFF&style=flat-square" alt="Sentry" style="display: inline-block;" />&nbsp;
 </p>
 
-<h3>工具 & 平台</h3>
+</details>
+
+<details>
+<summary><strong>工具 & 平台</strong></summary>
+
 <p>
 <img src="https://img.shields.io/badge/-Git-F05032?logo=Git&logoColor=FFF&style=flat-square" alt="Git" style="display: inline-block;" />&nbsp;
 <img src="https://img.shields.io/badge/-GitHub-181717?logo=GitHub&logoColor=FFF&style=flat-square" alt="GitHub" style="display: inline-block;" />&nbsp;
@@ -313,33 +336,33 @@
 <!-- <img src="https://img.shields.io/badge/-Adobe%20Photoshop-31A8FF?logo=Adobe-Photoshop&logoColor=FFF&style=flat-square" alt="Adobe Photoshop" style="display: inline-block;" />&nbsp; -->
 </p>
 
+</details>
 
+<img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/icon.png" alt="Developer tools" />
 
-</div>
+<img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" alt="" />
 
-<div>
-  <img src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/icon.png" alt="just img"/>
-</div>
+## 📝 知识库文章
 
-  <!-- ########################################## 分割 ########################################## -->
-  <img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" />
-  
-  <!-- GitHub Activity Graph GitHub 活动图 -->
-  <img src="./github-metrics/activity-graph.svg" alt="github activity graph" />
+<!-- articles -->
+<ul>
+<li><code>2026-12-23</code>　<a href="https://doc.bugstack.top/%E5%BC%80%E5%8F%91/My%20Java%20Guide/My%20Java%20Guide%20-%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%EF%BC%88%E6%96%BD%E5%B7%A5%E4%B8%AD%EF%BC%89.html">机器学习与 LLM 基础</a></li>
+<li><code>2026-12-23</code>　<a href="https://doc.bugstack.top/%E7%A1%AC%E4%BB%B6/%E5%AE%B6%E5%BA%AD%E5%B1%80%E5%9F%9F%E7%BD%91%E5%86%85%E7%BD%91%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%AE%BF%E9%97%AE%E6%96%B9%E6%A1%88.html">家庭局域网内网域名解析与远程访问方案</a></li>
+<li><code>2026-12-23</code>　<a href="https://doc.bugstack.top/%E8%BD%AF%E4%BB%B6/StartHistory%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86.html">StartHistory的实现原理</a></li>
+<li><code>2026-11-25</code>　<a href="https://doc.bugstack.top/%E6%9D%82%E8%B0%88/%E6%88%91%E4%BB%AC%E8%AF%A5%E7%94%A8%E4%BB%80%E4%B9%88%E8%A1%A1%E9%87%8F%E4%B8%80%E6%AE%B5%E5%85%B3%E7%B3%BB.html">我们该用什么衡量一段关系</a></li>
+<li><code>2026-11-19</code>　<a href="https://doc.bugstack.top/%E5%BC%80%E5%8F%91/%E5%89%8D%E7%AB%AF/%E9%85%8D%E7%BD%AE%20Vercel%20Serverless%20%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F.html">配置 Vercel Serverless 执行区域</a></li>
+</ul>
+<!-- /articles -->
 
-  <div align="center">
-    <!-- GitHub metrics 信息指标 -->
-    <table>
-      <tr>
-        <td>
-          <img src="./github-metrics/base.svg" alt="基本信息" />
-        </td>
-        <td>
-          <img src="./github-metrics/isocalendar.fullyear.svg" alt="isocalendar.fullyear" />
-        </td>
-      </tr>
-    </table>
-  </div>
-<div>
-<img width=100% src="./img/footer_colorful.svg" alt="尾部图"/>
-</div>
+<p align="right"><a href="https://doc.bugstack.top/">更多文章 ↗</a></p>
+
+---
+
+<p align="center">
+  <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="600" src="./github-metrics/quote.svg" alt="Simplicity is the soul of efficiency. — Austin Freeman" /></a>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/snake-dark.svg" /><img width="100%" src="./github-metrics/snake.svg" alt="Contribution snake" /></picture>
+</p>
+<p align="center"><strong>感谢来访！</strong></p>
+<img width="100%" src="./img/footer_colorful.svg" alt="Keep creating" />

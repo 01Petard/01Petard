@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="854" height="180" viewBox="0 0 854 180" role="img" aria-label="Animated colorful geometric GitHub banner for 01Petard">
   <style>
+  @media (prefers-color-scheme: dark) { text {fill:#fff} }
+  @media (prefers-reduced-motion: reduce) { * {animation:none !important} }
   .float-a { animation: float-a 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   .float-b { animation: float-b 10s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   .float-c { animation: float-c 12s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -115,7 +117,6 @@
     </g>
   </defs>
 
-  <rect width="854" height="180" fill="#ffffff"/>
   <g aria-hidden="true">
 <g transform="translate(-18 -20) rotate(-28) scale(1.0)" opacity="0.95"><g class="float-b"><use href="#blob" fill="url(#coral)"/></g></g>
 <g transform="translate(204 3) rotate(23) scale(0.89)" opacity="1"><g class="float-a"><use href="#triangle" fill="url(#amber)"/></g></g>
