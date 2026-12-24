@@ -196,6 +196,7 @@ jobs:
           retention-days: 1
 
   snake:
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -210,7 +211,7 @@ jobs:
 
       - name: Keep contribution levels visible throughout the animation
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: python3 .github/snake.py dist
 
       - uses: actions/upload-artifact@v4
