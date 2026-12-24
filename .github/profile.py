@@ -1,10 +1,11 @@
 """
 [INPUT]: 读取 GitHub 公开仓库、知识库 RSS 和本地统计图。
-[OUTPUT]: 生成四语语言分布图和代码星图，替换四份 README 中标记的内容。
+[OUTPUT]: 生成四语提交习惯、里程碑、语言分布图和代码星图，替换四份 README 中标记的内容。
 [POS]: 主页工作流的数据渲染步骤。保留标记外的人工编辑。
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 from collections import Counter
+from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 from html import escape
@@ -118,6 +119,70 @@ def commit_languages():
     return counts
 
 
+def habits(repos):
+    """按东八区统计近 30 个自然日的公开提交，个人里程碑只使用公开数据。"""
+    zone = ZoneInfo("Asia/Shanghai")
+    today = datetime.now(zone).date()
+    start = today - timedelta(days=29)
+    hours, weekdays = [0] * 24, [0] * 7
+    seen = set()
+    # 搜索接口最多返回 1000 条。先按 UTC 扩大一天，再按本地日期过滤。
+    query = f"author:01Petard is:public author-date:{start - timedelta(days=1)}..{today}"
+    for page in range(1, 11):
+        result = json.loads(subprocess.check_output([
+            "gh", "api", "--method", "GET", "search/commits", "-f", f"q={query}",
+            "-f", "sort=author-date", "-f", "per_page=100", "-f", f"page={page}"
+        ], timeout=25))
+        if result["incomplete_results"] or result["total_count"] > 1000:
+            raise ValueError("提交搜索结果不完整")
+        for item in result["items"]:
+            date = datetime.fromisoformat(item["commit"]["author"]["date"]).astimezone(zone)
+            if start <= date.date() <= today and item["sha"] not in seen:
+                seen.add(item["sha"])
+                hours[date.hour] += 1
+                weekdays[date.weekday()] += 1
+        if page * 100 >= result["total_count"]:
+            break
+
+    user = json.loads(subprocess.check_output([
+        "gh", "api", "graphql", "--jq", ".data.user", "-f",
+        'query={user(login:"01Petard"){createdAt contributionsCollection{contributionCalendar{weeks{contributionDays{contributionCount}}}}}}'
+    ], timeout=25))
+    streak = best = 0
+    for week in user["contributionsCollection"]["contributionCalendar"]["weeks"]:
+        for day in week["contributionDays"]:
+            streak = streak + 1 if day["contributionCount"] else 0
+            best = max(streak, best)
+    metrics = [user["createdAt"][:4], len(repos), len({r["language"] for r in repos.values() if r["language"]}),
+               sum(r["stargazers_count"] for r in repos.values()), best]
+    labels = {
+        "": ("Public commits", "30 days", "Mon Tue Wed Thu Fri Sat Sun", "Joined|Public repos|Languages|Stars|Best streak · 1y"),
+        ".zh-CN": ("公开提交", "近 30 天", "一 二 三 四 五 六 日", "加入年份|公开仓库|编程语言|获得星标|近一年最长连续贡献天数"),
+        ".zh-Hant": ("公開提交", "近 30 天", "一 二 三 四 五 六 日", "加入年份|公開儲存庫|程式語言|獲得星標|近一年最長連續貢獻天數"),
+        ".ja": ("公開コミット", "直近30日", "月 火 水 木 金 土 日", "参加年|公開リポジトリ|言語|スター|年間最長連続貢献日数"),
+    }
+    for suffix, (title, period, days, legends) in labels.items():
+        svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 244" width="840" height="244">
+<style>text{{font:14px Arial,sans-serif;fill:#53647b}}.big{{font-size:20px;font-weight:bold;fill:#17233d}}@media(prefers-color-scheme:dark){{text{{fill:#aebed3}}.big{{fill:#eef5ff}}}}</style>
+<rect x="1" y="1" width="838" height="242" rx="15" fill="none" stroke="#8999af" stroke-opacity=".4"/>
+<text x="24" y="34" class="big">{title} · {len(seen)}</text>
+<text x="815" y="33" text-anchor="end">{period} · UTC+8</text>
+<path d="M20 160H820M522 55V142" stroke="#8999af" stroke-opacity=".4"/>''']
+        for values, left, step, color in [(hours, 33, 20, "#8274ec"), (weekdays, 555, 40, "#18b59e")]:
+            for i, value in enumerate(values):
+                x = left + i * step
+                height = round(61 * value / (max(values) or 1))
+                label = days.split()[i] if values is weekdays else (f"{i:02d}" if i % 3 == 0 else "")
+                svg.append(f'<rect x="{x-step*.32}" y="{120-height}" width="{step*.64}" height="{height}" rx="3" fill="{color}"/>')
+                if label:
+                    svg.append(f'<text x="{x}" y="142" text-anchor="middle">{label}</text>')
+                if value:
+                    svg.append(f'<text x="{x}" y="{114-height}" text-anchor="middle" style="font-size:11px">{value}</text>')
+        for x, number, label in zip([78, 226, 373, 520, 721], metrics, legends.split("|")):
+            svg.append(f'<g text-anchor="middle"><text x="{x}" y="195" class="big">{number}</text><text x="{x}" y="220">{label}</text></g>')
+        Path(f"github-metrics/habits{suffix}.svg").write_text("\n".join(svg + ["</svg>"]))
+
+
 def galaxy(repos):
     languages = {r["language"] for r in repos.values() if r["language"]}
     # 固定星尘分布，避免定时任务生成无意义的图片差异。
@@ -222,17 +287,10 @@ if __name__ == "__main__":
         language_card("Commit", commit_languages())
     except (subprocess.CalledProcessError, ValueError) as error:
         print(f"::warning::保留上次的提交统计：{error}")
-    assets = {name: Path("dist", name) for name in ("snake.svg", "snake-dark.svg")}
-    for name, source in assets.items():
-        try:
-            data = source.read_bytes()
-            root = ET.fromstring(data)
-            if root.tag != "{http://www.w3.org/2000/svg}svg" or b"There are no" in data:
-                raise ValueError("无有效统计数据")
-        except (OSError, ET.ParseError, ValueError) as error:
-            print(f"::warning::保留上次的 {name}：{error}")
-            continue
-        Path("github-metrics", name).write_bytes(data)
+    try:
+        habits(repos)
+    except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as error:
+        print(f"::warning::保留上次的提交习惯：{error}")
     galaxy(repos)
     try:
         news = articles()
@@ -244,6 +302,6 @@ if __name__ == "__main__":
         text = replace(file.read_text(), "projects", projects(repos, locale))
         if news:
             text = replace(text, "articles", news)
-        if Path("github-metrics/habits.svg").exists():
-            text = replace(text, "habits", '<p align="center"><img width="560" src="./github-metrics/habits.svg" alt="Commit habits and achievements" /></p>')
+        if Path(f"github-metrics/habits{suffix}.svg").exists():
+            text = replace(text, "habits", f'<p align="center"><img width="100%" src="./github-metrics/habits{suffix}.svg" alt="Commit habits and achievements" /></p>')
         file.write_text(text)

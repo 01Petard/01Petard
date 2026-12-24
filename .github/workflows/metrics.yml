@@ -1,10 +1,10 @@
 # [INPUT]: GitHub 公开数据、production 凭据与知识库 RSS。
 # [OUTPUT]: 更新 github-metrics 和四份 README 的自动区块。
-# [POS]: 串行写入 main，避免不同图表相互覆盖。
+# [POS]: 并行生成独立产物，仅 publish 写入 main。
 # [PROTOCOL]: Update this header on change, then check AGENTS.md
 #
 # 生成文件：
-# - github-metrics/habits.svg                  提交时段和成就
+# - github-metrics/habits*.svg                  提交时段和里程碑
 # - github-metrics/{Repo,Commit}-github*.svg   语言分布
 # - github-metrics/{galaxy*,snake*}.svg         代码星图和贡献动画
 # - github-metrics/base.svg                    基础 GitHub 指标
@@ -36,28 +36,27 @@ concurrency:
   group: github-metrics
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  # ---------------------------------------------------------------------------
-  # lowlighter/metrics
-  # ---------------------------------------------------------------------------
   github-metrics:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 7
 
     # METRICS_TOKEN 当前通过 production Environment 提供。
     environment:
       name: production
 
-    permissions:
-      contents: write
 
     steps:
       # 固定到当前已验证的 lowlighter/metrics 提交，避免 @latest 无提示变更行为。
       # 对应当前运行版本 3.34.0；升级时应先手动验证再更新 SHA。
       - name: Base metrics
+        timeout-minutes: 3
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6
         with:
-          filename: github-metrics/base.svg
+          filename: base.svg
           token: ${{ secrets.METRICS_TOKEN }}
           user: 01Petard
           template: classic
@@ -71,12 +70,14 @@ jobs:
 
           # 插件异常时直接失败，避免提交残缺 SVG。
           plugins_errors_fatal: yes
-          committer_message: "chore: update GitHub metrics [skip ci]"
+          output_action: none
 
       - name: Full-year contribution calendar
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6
         with:
-          filename: github-metrics/isocalendar.fullyear.svg
+          filename: isocalendar.fullyear.svg
           token: ${{ secrets.METRICS_TOKEN }}
           user: 01Petard
           base: ""
@@ -85,24 +86,23 @@ jobs:
           plugin_isocalendar_duration: full-year
 
           plugins_errors_fatal: yes
-          committer_message: "chore: update GitHub metrics [skip ci]"
+          output_action: none
 
-  # ---------------------------------------------------------------------------
-  # Activity Graph
-  #
-  # 公共 Vercel 服务当前不可依赖，因此固定上游源码版本，在 Runner 内构建并调用。
-  # 与 github-metrics 串行执行，避免两个 Job 同时向 main 推送。
-  # ---------------------------------------------------------------------------
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: metrics
+          path: /metrics_renders/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
   activity-graph:
-    needs: github-metrics
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     environment:
       name: production
 
-    permissions:
-      contents: write
 
     env:
       ACTIVITY_GRAPH_DIR: /tmp/github-readme-activity-graph
@@ -110,12 +110,6 @@ jobs:
       ACTIVITY_GRAPH_SHA: 0962e9461de815933d462e8b98c7ce566cada8fb
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          ref: main
-          fetch-depth: 1
-
       - name: Build activity graph service
         shell: bash
         run: |
@@ -195,84 +189,94 @@ jobs:
 
           mv "$temp_file" "$GITHUB_WORKSPACE/github-metrics/activity-graph.svg"
 
-      - name: Commit activity graph
-        shell: bash
-        run: |
-          set -euo pipefail
+      - uses: actions/upload-artifact@v4
+        with:
+          name: activity
+          path: github-metrics/activity-graph.svg
+          retention-days: 1
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add github-metrics/activity-graph.svg
-
-          if git diff --cached --quiet; then
-            echo "Activity graph has no changes."
-            exit 0
-          fi
-
-          # 先提交本地生成结果，再同步运行期间可能出现的 main 更新。
-          # git pull --rebase 不能在工作区存在未提交修改时执行。
-          git commit -m "chore: update activity graph [skip ci]"
-          git pull --rebase origin main
-          git push origin main
-
-  showcase:
-    needs: activity-graph
-    if: ${{ !cancelled() }}
+  snake:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: production
-    permissions:
-      contents: write
+    timeout-minutes: 3
     steps:
-      # Metrics 自行提交。随后检出最新 main，首次生成成功后才展示该图。
-      - name: Commit habits and achievements
-        continue-on-error: true
-        uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6
-        with:
-          filename: github-metrics/habits.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: 01Petard
-          base: ""
-          config_timezone: Asia/Shanghai
-          plugin_habits: yes
-          plugin_habits_from: 500
-          plugin_habits_days: 60
-          plugin_habits_charts: yes
-          plugin_habits_charts_type: graph
-          plugin_habits_facts: no
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_limit: 8
-          plugins_errors_fatal: yes
-          committer_message: "chore: update commit habits [skip ci]"
-
-      - uses: actions/checkout@v5
-        with:
-          ref: main
-
       - name: Render contribution snake
         uses: Platane/snk/svg-only@a041d6c27ba561a39f5be9c26a784812765e434b
-        continue-on-error: true
         with:
           github_user_name: 01Petard
           outputs: |
             dist/snake.svg?color_snake=#7F68DE&color_dots=#ebedf0,#99f6e4,#5eead4,#21bfa8,#0f766e
             dist/snake-dark.svg?palette=github-dark&color_snake=#ba9dff&color_dots=#161b22,#134e4a,#0f766e,#14b8a6,#5eead4
 
-      - name: Refresh public projects and articles
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snake
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  showcase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Generate profile and localized charts
+        timeout-minutes: 4
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/profile.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: showcase
+          retention-days: 1
+          path: |
+            README*.md
+            github-metrics/galaxy*.svg
+            github-metrics/habits*.svg
+            github-metrics/Repo-*.svg
+            github-metrics/Commit-*.svg
 
-      - name: Publish profile assets
+  publish:
+    needs: [github-metrics, activity-graph, snake, showcase]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Validate and publish available assets
         run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          import xml.etree.ElementTree as ET
+
+          # 仅替换通过校验的文件，失败任务的旧图保留在工作区。
+          for file in Path("dist").glob("**/*.svg"):
+              try:
+                  root = ET.parse(file).getroot()
+                  if root.tag != "{http://www.w3.org/2000/svg}svg" or not len(root):
+                      raise ValueError("无效的 SVG")
+              except (ET.ParseError, ValueError) as error:
+                  print(f"::warning::保留旧图 {file.name}：{error}")
+                  continue
+              shutil.copyfile(file, Path("github-metrics") / file.name)
+          for file in Path("dist/showcase").glob("README*.md"):
+              if Path(file.name).is_file():
+                  shutil.copyfile(file, file.name)
+          PY
           git add README*.md github-metrics/
           if git diff --cached --quiet; then
+            echo "No changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh profile showcase [skip ci]"
-          git pull --rebase origin main
-          git push origin main
+          git commit -m "chore: refresh profile metrics and showcase [skip ci]"
+          git push origin HEAD:main

@@ -30,33 +30,33 @@
 <text x="172" text-anchor="end" fill="#556681">8</text>
 <text x="242" text-anchor="end" font-weight="bold">10.0%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#488ae8" stroke-width="19" pathLength="100" stroke-dasharray="9.35000 100" stroke-dashoffset="-65.00000" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#ebbe36" stroke-width="19" pathLength="100" stroke-dasharray="9.35000 100" stroke-dashoffset="-65.00000" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 158.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#ebbe36"/>
+<text x="18">JavaScript</text>
+<text x="172" text-anchor="end" fill="#556681">8</text>
+<text x="242" text-anchor="end" font-weight="bold">10.0%</text>
+</g>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#488ae8" stroke-width="19" pathLength="100" stroke-dasharray="9.35000 100" stroke-dashoffset="-75.00000" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 184.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#488ae8"/>
 <text x="18">TypeScript</text>
 <text x="172" text-anchor="end" fill="#556681">8</text>
 <text x="242" text-anchor="end" font-weight="bold">10.0%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#ebbe36" stroke-width="19" pathLength="100" stroke-dasharray="8.10000 100" stroke-dashoffset="-75.00000" transform="rotate(-90 108 154)"/>
-<g transform="translate(216 184.0)" font-size="15">
-<rect y="-10" width="10" height="10" rx="3" fill="#ebbe36"/>
-<text x="18">JavaScript</text>
-<text x="172" text-anchor="end" fill="#556681">7</text>
-<text x="242" text-anchor="end" font-weight="bold">8.8%</text>
-</g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#56b9d2" stroke-width="19" pathLength="100" stroke-dasharray="3.10000 100" stroke-dashoffset="-83.75000" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#56b9d2" stroke-width="19" pathLength="100" stroke-dasharray="3.10000 100" stroke-dashoffset="-85.00000" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 210.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#56b9d2"/>
 <text x="18">Python</text>
 <text x="172" text-anchor="end" fill="#556681">3</text>
 <text x="242" text-anchor="end" font-weight="bold">3.8%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#98a4bb" stroke-width="19" pathLength="100" stroke-dasharray="11.85000 100" stroke-dashoffset="-87.50000" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#98a4bb" stroke-width="19" pathLength="100" stroke-dasharray="10.60000 100" stroke-dashoffset="-88.75000" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 236.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#98a4bb"/>
 <text x="18">其他</text>
-<text x="172" text-anchor="end" fill="#556681">10</text>
-<text x="242" text-anchor="end" font-weight="bold">12.5%</text>
+<text x="172" text-anchor="end" fill="#556681">9</text>
+<text x="242" text-anchor="end" font-weight="bold">11.2%</text>
 </g>
 <text x="21" y="279" font-size="14" fill="#556681">公開儲存庫，不含 Fork</text>
 <text x="458" y="279" text-anchor="end" font-size="14" fill="#6053cb" font-weight="bold">13 種語言</text>
