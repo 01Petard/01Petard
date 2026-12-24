@@ -1,5 +1,5 @@
 """
-[INPUT]: 读取 GitHub 公开仓库、知识库 RSS 和本地统计图。
+[INPUT]: 读取 GitHub 公开仓库、近 60 天的知识库 RSS 和本地统计图。
 [OUTPUT]: 生成四语提交习惯、里程碑、语言分布图和代码星图，替换四份 README 中标记的内容。
 [POS]: 主页工作流的数据渲染步骤。保留标记外的人工编辑。
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -234,23 +234,36 @@ def galaxy(repos):
 
 def articles():
     rows = []
+    now = datetime.now(ZoneInfo("Asia/Shanghai"))
     # 订阅源按发布时间倒序，读取前五篇后关闭连接，避免下载全部正文。
     with urlopen("https://doc.bugstack.top/feed.xml", timeout=30) as response:
-        for _, item in ET.iterparse(response):
+        events = ET.iterparse(response)
+        for _, item in events:
             if item.tag != "item":
                 continue
             url = urlsplit(item.findtext("link"))
             if url.hostname not in {"01petard.github.io", "doc.bugstack.top"}:
                 continue
             path = url.path.removeprefix("/blog-vue-vitepress")
-            date = parsedate_to_datetime(item.findtext("pubDate")).astimezone(ZoneInfo("Asia/Shanghai")).date()
+            published = parsedate_to_datetime(item.findtext("pubDate"))
+            if not now - timedelta(days=60) <= published <= now:
+                continue
+            date = published.astimezone(now.tzinfo).date()
             title = escape(item.findtext("title"))
             rows.append(f'<li><code>{date}</code>　<a href="https://doc.bugstack.top{escape(path)}">{title}</a></li>')
             if len(rows) == 5:
                 break
     if not rows:
-        raise ValueError("RSS 未提供可展示的文章")
+        if events.root.find("channel") is None:
+            raise ValueError("RSS 缺少 channel")
+        return ""
     return "<ul>\n" + "\n".join(rows) + "\n</ul>"
+
+
+def article_section(news, locale):
+    if news is None:
+        return ("Articles are temporarily unavailable.", "文章列表暂时无法加载。", "文章列表暫時無法載入。", "現在、記事一覧を取得できません。")[locale]
+    return news or ("No articles published in the past 60 days.", "近 60 天暂无新文章。", "近 60 天暫無新文章。", "過去60日間に公開された記事はありません。")[locale]
 
 
 def projects(repos, locale):
@@ -295,13 +308,12 @@ if __name__ == "__main__":
     try:
         news = articles()
     except (OSError, ET.ParseError, ValueError, TypeError) as error:
-        print(f"::warning::保留上次文章列表：{error}")
+        print(f"::warning::文章列表暂时无法加载：{error}")
         news = None
     for locale, suffix in enumerate(("", ".zh-CN", ".zh-Hant", ".ja")):
         file = Path(f"README{suffix}.md")
         text = replace(file.read_text(), "projects", projects(repos, locale))
-        if news:
-            text = replace(text, "articles", news)
+        text = replace(text, "articles", article_section(news, locale))
         if Path(f"github-metrics/habits{suffix}.svg").exists():
             text = replace(text, "habits", f'<p align="center"><img width="100%" src="./github-metrics/habits{suffix}.svg" alt="Commit habits and achievements" /></p>')
         file.write_text(text)
