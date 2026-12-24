@@ -25,7 +25,6 @@
     <a href="https://fav.bugstack.top/"><img src="https://img.shields.io/badge/Favorite-收藏夹-ffd542?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYgMmgxMnYyMGwtNi00LjVMNiAyMlYyeiIvPjwvc3ZnPg==&style=flat-square" alt="收藏夹" /></a>&nbsp;
     <a href="https://cdn.jsdelivr.net/gh/01Petard/imageURL@main/img/wechat.jpg"><img src="https://img.shields.io/badge/Contact-微信-07c160?logo=wechat&logoColor=FFF&style=flat-square" alt="微信" /></a>&nbsp;
     <a href="https://space.bilibili.com/12764212"><img src="https://img.shields.io/badge/Social-B站-ff69b4?logo=bilibili&logoColor=FFF&style=flat-square" alt="B站" /></a>&nbsp;
-    <a href="https://git.bugstack.top/u/01Petard"><img src="https://img.shields.io/badge/Projects-GitGalaxy-7F68DE?logo=github&logoColor=white&style=flat-square" alt="GitGalaxy" /></a>&nbsp;
     <img src="./img/views.svg" alt="" /><img src="https://komarev.com/ghpvc/?username=01Petard&amp;label=Views&amp;color=orange&amp;style=flat-square" alt="访问量统计" />
   </p>
 </div>

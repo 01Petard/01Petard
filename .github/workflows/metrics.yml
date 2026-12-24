@@ -199,13 +199,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v5
       - name: Render contribution snake
         uses: Platane/snk/svg-only@a041d6c27ba561a39f5be9c26a784812765e434b
         with:
           github_user_name: 01Petard
           outputs: |
-            dist/snake.svg?color_snake=#7F68DE&color_dots=#ebedf0,#99f6e4,#5eead4,#21bfa8,#0f766e
-            dist/snake-dark.svg?palette=github-dark&color_snake=#ba9dff&color_dots=#161b22,#134e4a,#0f766e,#14b8a6,#5eead4
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
+
+      - name: Keep contribution levels visible throughout the animation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/snake.py dist
 
       - uses: actions/upload-artifact@v4
         with:
