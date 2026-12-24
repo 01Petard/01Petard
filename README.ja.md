@@ -30,7 +30,7 @@
   </p>
 </div>
 
-<details>
+<details open>
 <summary>🏢 <strong>職務経歴</strong></summary>
 
 <ul>
@@ -95,11 +95,13 @@
 ## 🚀 主なプロジェクト
 
 <!-- projects -->
+<div align="center">
 <table>
 <tr><td width="50%"><a href="https://github.com/01Petard/GitGalaxy"><strong>GitGalaxy ↗</strong></a><p>星図と年表でたどる開発の記録</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/CodePrism"><strong>CodePrism ↗</strong></a><p>ローカルで使える AI コードレビュー</p><sub>Java · 2026‑12‑17</sub></td></tr>
 <tr><td width="50%"><a href="https://github.com/01Petard/Apple-Music-Uploader"><strong>Apple Music Uploader ↗</strong></a><p>Apple Music ライブラリに曲を追加</p><sub>Swift · ★ 1 · 2026‑12‑21</sub></td><td width="50%"><a href="https://github.com/01Petard/TrackFit"><strong>TrackFit ↗</strong></a><p>体調と日々の習慣を記録</p><sub>TypeScript · 2026‑12‑22</sub></td></tr>
 <tr><td width="50%"><a href="https://github.com/01Petard/FocusMask"><strong>FocusMask ↗</strong></a><p>ブラウザー上の画像や動画を隠す</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/Backflow"><strong>Backflow ↗</strong></a><p>小規模チームの要望とタスクを整理</p><sub>Vue · 2026‑12‑18</sub></td></tr>
 </table>
+</div>
 <!-- /projects -->
 
 <p align="right"><a href="https://git.bugstack.top/u/01Petard">すべてのプロジェクトを見る ↗</a></p>
@@ -113,8 +115,8 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/Repo-github_dark.svg" /><img width="410" src="./github-metrics/Repo-github.svg" alt="Top languages by repository" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/Commit-github_dark.svg" /><img width="410" src="./github-metrics/Commit-github.svg" alt="Top languages by commit" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/Repo-github_dark.ja.svg" /><img width="410" src="./github-metrics/Repo-github.ja.svg" alt="リポジトリ別の言語" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/Commit-github_dark.ja.svg" /><img width="410" src="./github-metrics/Commit-github.ja.svg" alt="コミット別の言語" /></picture>
 </p>
 
 <!-- habits -->
@@ -126,7 +128,7 @@
   <a href="https://github.com/tandpfun/skill-icons"><img width="540" src="./img/skills.svg" alt="Java, Spring, Python, Go, Rust, Swift, TypeScript, Vue, Node.js, PostgreSQL, Redis, Docker, Kubernetes, Linux, Git, GitHub" /></a>
 </p>
 
-<details>
+<details open>
 <summary><strong>プログラミング言語</strong></summary>
 
 <p>
@@ -143,7 +145,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>フロントエンド & バックエンド</strong></summary>
 
 <p>
@@ -197,7 +199,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>データベース & ストレージ</strong></summary>
 
 <p>
@@ -225,7 +227,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>メッセージング & ストリーム処理</strong></summary>
 
 <p>
@@ -242,7 +244,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>DevOps & クラウドネイティブ</strong></summary>
 
 <p>
@@ -269,7 +271,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>ツール & プラットフォーム</strong></summary>
 
 <p>
@@ -346,23 +348,24 @@
 
 <!-- articles -->
 <ul>
+<li><code>2026-12-24</code>　<a href="https://doc.bugstack.top/%E8%BD%AF%E4%BB%B6/dnsglobe%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html">dnsglobe 使用指南</a></li>
 <li><code>2026-12-23</code>　<a href="https://doc.bugstack.top/%E5%BC%80%E5%8F%91/My%20Java%20Guide/My%20Java%20Guide%20-%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%EF%BC%88%E6%96%BD%E5%B7%A5%E4%B8%AD%EF%BC%89.html">机器学习与 LLM 基础</a></li>
 <li><code>2026-12-23</code>　<a href="https://doc.bugstack.top/%E7%A1%AC%E4%BB%B6/%E5%AE%B6%E5%BA%AD%E5%B1%80%E5%9F%9F%E7%BD%91%E5%86%85%E7%BD%91%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%AE%BF%E9%97%AE%E6%96%B9%E6%A1%88.html">家庭局域网内网域名解析与远程访问方案</a></li>
 <li><code>2026-12-23</code>　<a href="https://doc.bugstack.top/%E8%BD%AF%E4%BB%B6/StartHistory%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86.html">StartHistory的实现原理</a></li>
 <li><code>2026-11-25</code>　<a href="https://doc.bugstack.top/%E6%9D%82%E8%B0%88/%E6%88%91%E4%BB%AC%E8%AF%A5%E7%94%A8%E4%BB%80%E4%B9%88%E8%A1%A1%E9%87%8F%E4%B8%80%E6%AE%B5%E5%85%B3%E7%B3%BB.html">我们该用什么衡量一段关系</a></li>
-<li><code>2026-11-19</code>　<a href="https://doc.bugstack.top/%E5%BC%80%E5%8F%91/%E5%89%8D%E7%AB%AF/%E9%85%8D%E7%BD%AE%20Vercel%20Serverless%20%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F.html">配置 Vercel Serverless 执行区域</a></li>
 </ul>
 <!-- /articles -->
 
 <p align="right"><a href="https://doc.bugstack.top/">記事をもっと見る ↗</a></p>
 
----
+## 📅 コミット履歴
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/snake-dark.svg" /><img width="100%" src="./github-metrics/snake.svg" alt="Contribution snake" /></picture>
+</p>
 
 <p align="center">
   <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="600" src="./github-metrics/quote.svg" alt="Simplicity is the soul of efficiency. — Austin Freeman" /></a>
-</p>
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./github-metrics/snake-dark.svg" /><img width="100%" src="./github-metrics/snake.svg" alt="Contribution snake" /></picture>
 </p>
 <p align="center"><strong>ご訪問ありがとうございます！</strong></p>
 <img width="100%" src="./img/footer_colorful.svg" alt="Keep creating" />

@@ -1,6 +1,6 @@
 """
 [INPUT]: 读取 GitHub 公开仓库、知识库 RSS 和本地统计图。
-[OUTPUT]: 生成语言分布图和代码星图，替换四份 README 中标记的内容。
+[OUTPUT]: 生成四语语言分布图和代码星图，替换四份 README 中标记的内容。
 [POS]: 主页工作流的数据渲染步骤。保留标记外的人工编辑。
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -9,6 +9,8 @@ from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 from html import escape
 import json
+from math import cos, sin, tau
+from random import Random
 from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
@@ -37,44 +39,53 @@ def language_card(kind, counts):
               "TypeScript": "#488ae8", "JavaScript": "#ebbe36", "Shell": "#92c454",
               "Python": "#56b9d2", "Swift": "#fb8453", "Other": "#98a4bb"}
     repo = kind == "Repo"
-    title = "Languages by repository" if repo else "Languages by commit"
-    unit = "repositories" if repo else "commits"
-    scope = "Public, non-fork repositories" if repo else "Public contributions by repo language"
+    labels = {
+        "": (("Languages by repository", "repositories", "Public, non-fork repositories"),
+             ("Languages by commit", "commits", "Public contributions by repo language"), "Other", "ALL TIME", " languages"),
+        ".zh-CN": (("按仓库统计语言", "个仓库", "公开仓库，不含 Fork"),
+                   ("按提交统计语言", "次提交", "按仓库主语言归类公开提交"), "其他", "全部时间", " 种语言"),
+        ".zh-Hant": (("依儲存庫統計語言", "個儲存庫", "公開儲存庫，不含 Fork"),
+                     ("依提交統計語言", "次提交", "依儲存庫主要語言分類公開提交"), "其他", "全部時間", " 種語言"),
+        ".ja": (("リポジトリ別の言語", "リポジトリ", "公開リポジトリ（フォークを除く）"),
+                ("コミット別の言語", "コミット", "公開コミットをリポジトリの主言語で分類"), "その他", "全期間", " 言語"),
+    }
     icon = ('M3 18V5Q3 2 6 2H20V17H6Q3 17 3 20T6 22H20V17 M8 6V12'
             if repo else 'M2 12H7M17 12H22M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12')
     for theme, bg, ink, muted, line, accent in [
         ("github", "#ffffff", "#18233b", "#556681", "#e3e8f1", "#6053cb"),
         ("github_dark", "#101720", "#f0f5ff", "#a1b0c6", "#2b3648", "#aea1ff"),
     ]:
-        svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="480" height="298" viewBox="0 0 480 298">
-<title>{title} · {total:,} {unit} with a primary language</title>
+        for suffix, (by_repo, by_commit, other, period, language_unit) in labels.items():
+            title, unit, scope = by_repo if repo else by_commit
+            svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="480" height="298" viewBox="0 0 480 298">
+<title>{title} · {total:,} {unit}</title>
 <rect x="1" y="1" width="478" height="296" rx="17" fill="{bg}" stroke="{line}" stroke-width="1.5"/>
 <g font-family="Arial, sans-serif" fill="{ink}" style="font-variant-numeric:tabular-nums">
 <path d="{icon}" transform="translate(20 17)" stroke="{accent}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
 <text x="55" y="36" font-size="21" font-weight="bold">{title}</text>
-<text x="458" y="35" text-anchor="end" fill="{accent}" font-size="13" font-weight="bold">ALL TIME</text>
+<text x="458" y="35" text-anchor="end" fill="{accent}" font-size="13" font-weight="bold">{period}</text>
 <path d="M20 54H460M20 252H460" stroke="{line}"/>
 <circle cx="108" cy="154" r="87" stroke="{line}" fill="none" stroke-dasharray="1 5"/>
 <text x="108" y="154" text-anchor="middle" font-size="30" font-weight="bold">{total:,}</text>
 <text x="108" y="175" text-anchor="middle" font-size="14" fill="{muted}">{unit}</text>''']
-        offset = 0
-        for index, (language, value) in enumerate(rows):
-            percent = value * 100 / total
-            color = colors.get(language, ["#8976ed", "#cf76c2", "#4aabc3"][index % 3])
-            y = 158 + (index - (len(rows)-1)/2)*26
-            arc = percent - min(.65, percent/5)
-            svg.append(f'''<circle cx="108" cy="154" r="71" fill="none" stroke="{color}" stroke-width="19" pathLength="100" stroke-dasharray="{arc:.5f} 100" stroke-dashoffset="{-offset:.5f}" transform="rotate(-90 108 154)"/>
+            offset = 0
+            for index, (language, value) in enumerate(rows):
+                percent = value * 100 / total
+                color = colors.get(language, ["#8976ed", "#cf76c2", "#4aabc3"][index % 3])
+                y = 158 + (index - (len(rows)-1)/2)*26
+                arc = percent - min(.65, percent/5)
+                svg.append(f'''<circle cx="108" cy="154" r="71" fill="none" stroke="{color}" stroke-width="19" pathLength="100" stroke-dasharray="{arc:.5f} 100" stroke-dashoffset="{-offset:.5f}" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 {y})" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="{color}"/>
-<text x="18">{escape(language)}</text>
+<text x="18">{other if language == "Other" else escape(language)}</text>
 <text x="172" text-anchor="end" fill="{muted}">{value:,}</text>
 <text x="242" text-anchor="end" font-weight="bold">{percent:.1f}%</text>
 </g>''')
-            offset += percent
-        svg.append(f'''<text x="21" y="279" font-size="14" fill="{muted}">{scope}</text>
-<text x="458" y="279" text-anchor="end" font-size="14" fill="{accent}" font-weight="bold">{len(counts)} languages</text>
+                offset += percent
+            svg.append(f'''<text x="21" y="279" font-size="14" fill="{muted}">{scope}</text>
+<text x="458" y="279" text-anchor="end" font-size="14" fill="{accent}" font-weight="bold">{len(counts)}{language_unit}</text>
 </g></svg>''')
-        Path(f"github-metrics/{kind}-{theme}.svg").write_text("\n".join(svg)+"\n")
+            Path(f"github-metrics/{kind}-{theme}{suffix}.svg").write_text("\n".join(svg)+"\n")
 
 
 def commit_languages():
@@ -109,51 +120,47 @@ def commit_languages():
 
 def galaxy(repos):
     languages = {r["language"] for r in repos.values() if r["language"]}
-    for suffix, paper, ink, accent, orbit in [
-        ("", "#f2f5ff", "#182040", "#504ac9", "#afb9ed"),
-        ("-dark", "#12172e", "#f6f7ff", "#b4b2ff", "#465184"),
+    # 固定星尘分布，避免定时任务生成无意义的图片差异。
+    rng = Random(17)
+    dust = [[] for _ in range(4)]
+    for i in range(2300):
+        r = rng.random() ** 1.45
+        a = 4.8*r + (i % 3)*tau/3 + rng.gauss(0, .23)
+        x = 220*r*cos(a) + rng.gauss(0, 6)
+        y = 84*r*sin(a) + rng.gauss(0, 6)
+        dust[i % 4].append(f"M{x:.1f} {y:.1f}h.1")
+    stars = []
+    for i, repo in enumerate(sorted(repos.values(), key=lambda r: r["id"])):
+        r = .16 + .84 * (i+.5)/len(repos)
+        a = 4.8*r + (i % 3)*tau/3 + rng.gauss(0, .18)
+        size = 3.6 if repo["name"] in PROJECTS else 1.8
+        stars.append(f'<circle cx="{220*r*cos(a):.1f}" cy="{84*r*sin(a):.1f}" r="{size}"><title>{escape(repo["name"])}</title></circle>')
+    for suffix, bg, ink, accent, grid in [
+        ("", "#f7fafc", "#10243a", "#007d80", "#d6e1ea"),
+        ("-dark", "#080f18", "#ecf6ff", "#55e5d0", "#213041"),
     ]:
-        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 256" width="900" height="256">
+        arms = "".join(f'<path stroke-width="{width}" opacity="{opacity}" d="{"".join(points)}"/>'
+                       for points, width, opacity in zip(dust, [1, 1.4, 2, 2.4], [.35, .55, .75, .9]))
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240">
 <title>GitGalaxy · 01Petard</title>
 <defs>
-  <clipPath id="planet"><circle r="89"/></clipPath>
-  <clipPath id="frame"><rect width="900" height="256" rx="18"/></clipPath>
-  <path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{grid}" stroke-width=".8"/></pattern>
+  <linearGradient id="fade"><stop offset=".32" stop-color="{bg}"/><stop offset=".78" stop-color="{bg}" stop-opacity="0"/></linearGradient>
 </defs>
-<g clip-path="url(#frame)">
-  <rect width="900" height="256" fill="{paper}"/>
-  <g transform="translate(635 128) rotate(-19)">
-    <g fill="none" stroke="{orbit}">
-      <ellipse rx="236" ry="94"/>
-      <ellipse rx="296" ry="128" stroke-dasharray="3 6"/>
-    </g>
-    <circle cx="-191" cy="-55" r="17" fill="#53ccbc"/>
-    <circle cx="163" cy="68" r="10" fill="#ef7998"/>
-    <ellipse rx="178" ry="32" fill="none" stroke="#7471ec" stroke-width="16"/>
-    <g clip-path="url(#planet)">
-      <circle r="89" fill="#ffca64"/>
-      <path fill="#ffe7a5" d="M-90-67Q0-40 90-66V-35Q0-14-90-38Z"/>
-      <path fill="#ff9858" d="M-90-16Q0 6 90-16V12Q0 32-90 11Z"/>
-      <path fill="#f57558" d="M-90 26Q0 49 90 28V90H-90Z"/>
-      <path fill="#ffab6d" d="M-90 48Q0 74 90 49V60Q0 88-90 60Z"/>
-    </g>
-    <path d="M-178 0A178 32 0 0 0 178 0" fill="none" stroke="#7471ec" stroke-width="16"/>
-    <path d="M-184 6C-170 51 170 51 184 6" fill="none" stroke="#b7b5ff" stroke-width="3"/>
-  </g>
-  <use xlink:href="#spark" x="514" y="49" fill="{ink}"/>
-  <use xlink:href="#spark" x="769" y="178" fill="{accent}"/>
-  <use xlink:href="#spark" x="408" y="114" fill="#ffad50"/>
-  <use xlink:href="#spark" x="843" y="92" fill="#52cbbb"/>
-  <circle cx="718" cy="31" r="4" fill="#f67c68"/>
-  <circle cx="525" cy="216" r="4" fill="{accent}"/>
-  <circle cx="383" cy="64" r="3" fill="{orbit}"/>
-  <circle cx="854" cy="205" r="3" fill="{orbit}"/>
+<rect width="900" height="240" rx="12" fill="{bg}"/>
+<rect width="900" height="240" rx="12" fill="url(#grid)"/>
+<rect width="900" height="240" rx="12" fill="url(#fade)"/>
+<rect x=".5" y=".5" width="899" height="239" rx="12" stroke="{grid}" fill="none"/>
+<g transform="translate(638 120) rotate(-18)">
+  <g fill="none" stroke="{accent}" stroke-linecap="round">{arms}</g>
+  <g fill="{ink}">{"".join(stars)}</g>
 </g>
-<g font-family="Arial, sans-serif" fill="{ink}">
-  <text x="40" y="51" font-size="14" letter-spacing="3" font-weight="bold" fill="{accent}">01PETARD / OPEN SOURCE</text>
-  <text x="37" y="115" font-size="58" font-weight="bold" letter-spacing="-2">GitGalaxy</text>
-  <text x="40" y="154" font-size="20">{len(repos)} repositories · {len(languages)} languages</text>
-  <text x="40" y="210" font-size="18" font-weight="bold" fill="{accent}">Explore the star map ↗</text>
+<path d="M616 120h44M638 98v44M423 33V19h14M867 207v14h-14" stroke="{accent}" fill="none"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" fill="{ink}">
+  <text x="38" y="48" font-size="16" fill="{accent}">~/01Petard</text>
+  <text x="34" y="112" font-size="58" font-weight="bold" letter-spacing="-3">GitGalaxy</text>
+  <text x="38" y="149" font-size="17">{len(repos)} repositories · {len(languages)} languages</text>
+  <text x="38" y="202" font-size="17" fill="{accent}">&gt; Explore star map ↗</text>
 </g>
 </svg>
 '''
@@ -193,7 +200,7 @@ def projects(repos, locale):
                      f'<p>{labels[locale]}</p><sub>{escape(repo["language"] or "—")}{stars}'
                      f' · {repo["pushed_at"][:10].replace("-", "‑")}</sub></td>')
     rows = ["<tr>" + "".join(cells[i:i+2]) + "</tr>" for i in range(0, len(cells), 2)]
-    return "<table>\n" + "\n".join(rows) + "\n</table>"
+    return '<div align="center">\n<table>\n' + "\n".join(rows) + "\n</table>\n</div>"
 
 
 def replace(text, key, body):

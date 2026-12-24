@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="298" viewBox="0 0 480 298">
+<title>依提交統計語言 · 2,629 次提交</title>
+<rect x="1" y="1" width="478" height="296" rx="17" fill="#ffffff" stroke="#e3e8f1" stroke-width="1.5"/>
+<g font-family="Arial, sans-serif" fill="#18233b" style="font-variant-numeric:tabular-nums">
+<path d="M2 12H7M17 12H22M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12" transform="translate(20 17)" stroke="#6053cb" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="55" y="36" font-size="21" font-weight="bold">依提交統計語言</text>
+<text x="458" y="35" text-anchor="end" fill="#6053cb" font-size="13" font-weight="bold">全部時間</text>
+<path d="M20 54H460M20 252H460" stroke="#e3e8f1"/>
+<circle cx="108" cy="154" r="87" stroke="#e3e8f1" fill="none" stroke-dasharray="1 5"/>
+<text x="108" y="154" text-anchor="middle" font-size="30" font-weight="bold">2,629</text>
+<text x="108" y="175" text-anchor="middle" font-size="14" fill="#556681">次提交</text>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#f16469" stroke-width="19" pathLength="100" stroke-dasharray="51.19481 100" stroke-dashoffset="0.00000" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 80.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#f16469"/>
+<text x="18">HTML</text>
+<text x="172" text-anchor="end" fill="#556681">1,363</text>
+<text x="242" text-anchor="end" font-weight="bold">51.8%</text>
+</g>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#92c454" stroke-width="19" pathLength="100" stroke-dasharray="12.09249 100" stroke-dashoffset="-51.84481" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 106.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#92c454"/>
+<text x="18">Shell</text>
+<text x="172" text-anchor="end" fill="#556681">335</text>
+<text x="242" text-anchor="end" font-weight="bold">12.7%</text>
+</g>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#20b694" stroke-width="19" pathLength="100" stroke-dasharray="10.64707 100" stroke-dashoffset="-64.58730" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 132.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#20b694"/>
+<text x="18">Vue</text>
+<text x="172" text-anchor="end" fill="#556681">297</text>
+<text x="242" text-anchor="end" font-weight="bold">11.3%</text>
+</g>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#f29849" stroke-width="19" pathLength="100" stroke-dasharray="9.08754 100" stroke-dashoffset="-75.88437" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 158.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#f29849"/>
+<text x="18">Java</text>
+<text x="172" text-anchor="end" fill="#556681">256</text>
+<text x="242" text-anchor="end" font-weight="bold">9.7%</text>
+</g>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#ebbe36" stroke-width="19" pathLength="100" stroke-dasharray="7.14764 100" stroke-dashoffset="-85.62191" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 184.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#ebbe36"/>
+<text x="18">JavaScript</text>
+<text x="172" text-anchor="end" fill="#556681">205</text>
+<text x="242" text-anchor="end" font-weight="bold">7.8%</text>
+</g>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#488ae8" stroke-width="19" pathLength="100" stroke-dasharray="3.30588 100" stroke-dashoffset="-93.41955" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 210.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#488ae8"/>
+<text x="18">TypeScript</text>
+<text x="172" text-anchor="end" fill="#556681">104</text>
+<text x="242" text-anchor="end" font-weight="bold">4.0%</text>
+</g>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#98a4bb" stroke-width="19" pathLength="100" stroke-dasharray="2.09966 100" stroke-dashoffset="-97.37543" transform="rotate(-90 108 154)"/>
+<g transform="translate(216 236.0)" font-size="15">
+<rect y="-10" width="10" height="10" rx="3" fill="#98a4bb"/>
+<text x="18">其他</text>
+<text x="172" text-anchor="end" fill="#556681">69</text>
+<text x="242" text-anchor="end" font-weight="bold">2.6%</text>
+</g>
+<text x="21" y="279" font-size="14" fill="#556681">依儲存庫主要語言分類公開提交</text>
+<text x="458" y="279" text-anchor="end" font-size="14" fill="#6053cb" font-weight="bold">13 種語言</text>
+</g></svg>
