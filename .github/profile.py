@@ -192,25 +192,22 @@ def galaxy(repos, featured):
         x = 220*r*cos(a) + rng.gauss(0, 6)
         # 在圆形坐标系生成，再整体压扁为 84/220 的椭圆，使旋转时轮廓恒定。
         y = 220*r*sin(a) + rng.gauss(0, 6 / squash)
-        dust[i % 4].append((x, y))
+        dust[i % 4].append(f"M{x:.1f} {y:.1f}h.1")
     stars = []
     for i, repo in enumerate(sorted(repos.values(), key=lambda r: r["id"])):
         r = .16 + .84 * (i+.5)/len(repos)
         a = 4.8*r + (i % 3)*tau/3 + rng.gauss(0, .18)
-        size = 3.6 if repo["name"] in featured else 1.8
-        # 纵向半径按压扁比例反向补偿，渲染后仍是正圆且随图片等比缩放。
-        stars.append(f'<ellipse cx="{220*r*cos(a):.1f}" cy="{220*r*sin(a):.1f}" rx="{size}" ry="{size / squash:.2f}">'
-                     f'<title>{escape(repo["name"])}</title></ellipse>')
+        # 描边宽度用 em（根字号 1vw），粒子随图片等比缩放且不被压扁变形。
+        width = (7.2 if repo["name"] in featured else 3.6) / 9
+        stars.append(f'<path stroke-width="{width:.4f}em" d="M{220*r*cos(a):.1f} {220*r*sin(a):.1f}h.1">'
+                     f'<title>{escape(repo["name"])}</title></path>')
     for suffix, bg, ink, accent, grid in [
         ("", "#f7fafc", "#10243a", "#007d80", "#d6e1ea"),
         ("-dark", "#080f18", "#ecf6ff", "#55e5d0", "#213041"),
     ]:
-        arms = "".join(f'<g fill="{accent}" opacity="{opacity}">'
-                       + "".join(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{width / 2}" ry="{width / 2 / squash:.2f}"/>'
-                                 for x, y in points)
-                       + "</g>"
+        arms = "".join(f'<path stroke-width="{width / 9:.4f}em" opacity="{opacity}" d="{"".join(points)}"/>'
                        for points, width, opacity in zip(dust, [1, 1.4, 2, 2.4], [.35, .55, .75, .9]))
-        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240">
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" style="font-size:1vw">
 <title>GitGalaxy · 01Petard</title>
 <defs>
   <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{grid}" stroke-width=".8"/></pattern>
@@ -220,6 +217,8 @@ def galaxy(repos, featured):
   .spin {{ transform-box: view-box; transform-origin: 0 0; animation: galaxy-spin 48s linear infinite; }}
   @keyframes galaxy-spin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
   @media (prefers-reduced-motion: reduce) {{ .spin {{ animation: none; }} }}
+  .dot {{ fill: none; stroke-linecap: round; }}
+  .dot path {{ vector-effect: non-scaling-stroke; }}
 </style>
 <rect width="900" height="240" rx="12" fill="{bg}"/>
 <rect width="900" height="240" rx="12" fill="url(#grid)"/>
@@ -227,8 +226,8 @@ def galaxy(repos, featured):
 <rect x=".5" y=".5" width="899" height="239" rx="12" stroke="{grid}" fill="none"/>
 <g transform="translate(638 120) rotate(-18) scale(1 {squash:.6f})">
   <g class="spin">
-    {arms}
-    <g fill="{ink}">{"".join(stars)}</g>
+    <g class="dot" stroke="{accent}">{arms}</g>
+    <g class="dot" stroke="{ink}">{"".join(stars)}</g>
   </g>
 </g>
 <path d="M616 120h44M638 98v44M423 33V19h14M867 207v14h-14" stroke="{accent}" fill="none"/>
