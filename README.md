@@ -18,8 +18,16 @@
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/developer.svg" height="225px" />
     <img src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" alt="Coding" />
   </picture>
-  <p>Hi, I'm Xiaohuang. I love programming, gadgets, and gaming.<br/>I'm passionate about software engineering and internet technology, and I aspire to become a great developer.</p>
-  <p><em>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</em></p>
+  <br/>
+  <table>
+    <tr><td align="center">
+      <h3>Hi, I'm Dave Huang</h3>
+      <p><strong>I love programming, gadgets, and gaming.</strong><br/>
+      I'm passionate about software engineering and internet technology, and I aspire to become a great developer.</p>
+      <p><em>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</em></p>
+    </td></tr>
+  </table>
+  <br/>
   <p>
     <a href="https://www.bugstack.top/"><img src="https://img.shields.io/badge/Website-Blog-E3023A?logo=rss&logoColor=FFF&style=flat-square" alt="Blog" /></a>&nbsp;
     <a href="https://doc.bugstack.top/"><img src="https://img.shields.io/badge/Doc-Knowledge%20Base-blue?logo=gitbook&logoColor=FFF&style=flat-square" alt="Knowledge Base" /></a>&nbsp;
@@ -92,7 +100,7 @@
 
 <img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" alt="" />
 
-## 🚀 Recent Projects
+## 🚀 Recently updated
 
 <!-- projects -->
 <div align="center">
@@ -345,7 +353,7 @@
 
 <img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" alt="" />
 
-## 📝 From my knowledge base
+## 📝 Recently published
 
 <!-- articles -->
 <ul>
