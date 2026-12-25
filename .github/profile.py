@@ -1,9 +1,10 @@
 """
-[INPUT]: 读取 GitHub 公开仓库、近 60 天的知识库 RSS 和本地统计图。
-[OUTPUT]: 生成四语提交习惯、里程碑、语言分布图和代码星图，替换四份 README 中标记的内容。
+[INPUT]: 读取 GitHub 公开仓库、Action 导出的近期更新项目、近 60 天的知识库 RSS 和本地统计图。
+[OUTPUT]: 生成四语提交习惯、里程碑、语言分布图、代码星图和近期更新项目表，替换四份 README 中标记的内容。
 [POS]: 主页工作流的数据渲染步骤。保留标记外的人工编辑。
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
+import argparse
 from collections import Counter
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -18,14 +19,10 @@ from urllib.parse import urlsplit
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 
-PROJECTS = {
-    "GitGalaxy": ("Explore repositories on an interactive star map", "交互式代码星图与开发时间轴", "互動式程式碼星圖與開發時間軸", "星図と年表でたどる開発の記録"),
-    "CodePrism": ("Review local changes with AI and inline notes", "本地 AI 代码评审与行内批注", "本機 AI 程式碼審查與行內註解", "ローカルで使える AI コードレビュー"),
-    "Apple-Music-Uploader": ("Upload tracks to your Apple Music library", "将本地歌曲上传到 Apple Music 云端资料库", "將本機歌曲上傳至 Apple Music 雲端資料庫", "Apple Music ライブラリに曲を追加"),
-    "TrackFit": ("Track health metrics and everyday habits", "记录身体变化与日常习惯", "記錄身體變化與日常習慣", "体調と日々の習慣を記録"),
-    "FocusMask": ("Hide sensitive media while browsing", "浏览网页时遮挡敏感图片和视频", "瀏覽網頁時遮蔽敏感圖片與影片", "ブラウザー上の画像や動画を隠す"),
-    "Backflow": ("Organize requests and tasks for small teams", "个人与小团队的需求和待办协作", "個人與小團隊的需求和待辦協作", "小規模チームの要望とタスクを整理"),
-}
+def recent_projects(repos, limit=9):
+    """按最近推送时间取公开仓库，排除个人主页仓库本身。"""
+    return sorted((r for r in repos.values() if r["name"] != "01Petard"),
+                  key=lambda r: (r["pushed_at"], r["name"]), reverse=True)[:limit]
 
 
 def language_card(kind, counts):
@@ -183,7 +180,7 @@ def habits(repos):
         Path(f"github-metrics/habits{suffix}.svg").write_text("\n".join(svg + ["</svg>"]))
 
 
-def galaxy(repos):
+def galaxy(repos, featured):
     languages = {r["language"] for r in repos.values() if r["language"]}
     # 固定星尘分布，避免定时任务生成无意义的图片差异。
     rng = Random(17)
@@ -198,7 +195,7 @@ def galaxy(repos):
     for i, repo in enumerate(sorted(repos.values(), key=lambda r: r["id"])):
         r = .16 + .84 * (i+.5)/len(repos)
         a = 4.8*r + (i % 3)*tau/3 + rng.gauss(0, .18)
-        size = 3.6 if repo["name"] in PROJECTS else 1.8
+        size = 3.6 if repo["name"] in featured else 1.8
         stars.append(f'<circle cx="{220*r*cos(a):.1f}" cy="{84*r*sin(a):.1f}" r="{size}"><title>{escape(repo["name"])}</title></circle>')
     for suffix, bg, ink, accent, grid in [
         ("", "#f7fafc", "#10243a", "#007d80", "#d6e1ea"),
@@ -266,18 +263,17 @@ def article_section(news, locale):
     return news or ("No articles published in the past 60 days.", "近 60 天暂无新文章。", "近 60 天暫無新文章。", "過去60日間に公開された記事はありません。")[locale]
 
 
-def projects(repos, locale):
+def projects(recent):
     cells = []
-    for name, labels in PROJECTS.items():
-        if name not in repos:
-            continue
-        repo = repos[name]
+    for repo in recent:
+        name = repo["name"]
         title = name.replace("-", " ")
+        description = escape(" ".join((repo.get("description") or "—").split()))
         stars = f' · ★ {repo["stargazers_count"]}' if repo["stargazers_count"] else ""
-        cells.append(f'<td width="50%"><a href="https://github.com/01Petard/{name}"><strong>{title} ↗</strong></a>'
-                     f'<p>{labels[locale]}</p><sub>{escape(repo["language"] or "—")}{stars}'
+        cells.append(f'<td width="33.33%"><a href="https://github.com/01Petard/{name}"><strong>{title} ↗</strong></a>'
+                     f'<p>{description}</p><sub>{escape(repo["language"] or "—")}{stars}'
                      f' · {repo["pushed_at"][:10].replace("-", "‑")}</sub></td>')
-    rows = ["<tr>" + "".join(cells[i:i+2]) + "</tr>" for i in range(0, len(cells), 2)]
+    rows = ["<tr>" + "".join(cells[i:i+3]) + "</tr>" for i in range(0, len(cells), 3)]
     return '<div align="center">\n<table>\n' + "\n".join(rows) + "\n</table>\n</div>"
 
 
@@ -289,12 +285,16 @@ def replace(text, key, body):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--projects", type=Path, help="Action 导出的近期更新项目 JSON")
+    args = parser.parse_args()
     pages = json.loads(subprocess.check_output([
         "gh", "api", "--paginate", "--slurp", "users/01Petard/repos?type=owner&per_page=100"
     ]))
     repos = {r["name"]: r for page in pages for r in page if not r["private"] and not r["fork"]}
     if not repos:
         raise ValueError("未读取到公开仓库")
+    recent = json.loads(args.projects.read_text()) if args.projects else recent_projects(repos)
     language_card("Repo", Counter(r["language"] for r in repos.values() if r["language"]))
     try:
         language_card("Commit", commit_languages())
@@ -304,7 +304,7 @@ if __name__ == "__main__":
         habits(repos)
     except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as error:
         print(f"::warning::保留上次的提交习惯：{error}")
-    galaxy(repos)
+    galaxy(repos, {r["name"] for r in recent})
     try:
         news = articles()
     except (OSError, ET.ParseError, ValueError, TypeError) as error:
@@ -312,7 +312,7 @@ if __name__ == "__main__":
         news = None
     for locale, suffix in enumerate(("", ".zh-CN", ".zh-Hant", ".ja")):
         file = Path(f"README{suffix}.md")
-        text = replace(file.read_text(), "projects", projects(repos, locale))
+        text = replace(file.read_text(), "projects", projects(recent))
         text = replace(text, "articles", article_section(news, locale))
         if Path(f"github-metrics/habits{suffix}.svg").exists():
             text = replace(text, "habits", f'<p align="center"><img width="100%" src="./github-metrics/habits{suffix}.svg" alt="Commit habits and achievements" /></p>')

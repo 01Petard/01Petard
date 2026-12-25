@@ -84,7 +84,7 @@
 </details>
 
 <p align="center">
-  <a href="https://git.bugstack.top/u/01Petard"><picture>
+  <a href="https://git.bugstack.top"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./github-metrics/galaxy-dark.svg" />
     <img width="100%" src="./github-metrics/galaxy.svg" alt="GitGalaxy · 01Petard" />
   </picture></a>
@@ -92,14 +92,14 @@
 
 <img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" alt="" />
 
-## 🚀 精选项目
+## 🚀 最近的项目
 
 <!-- projects -->
 <div align="center">
 <table>
-<tr><td width="50%"><a href="https://github.com/01Petard/GitGalaxy"><strong>GitGalaxy ↗</strong></a><p>交互式代码星图与开发时间轴</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/CodePrism"><strong>CodePrism ↗</strong></a><p>本地 AI 代码评审与行内批注</p><sub>Java · 2026‑12‑17</sub></td></tr>
-<tr><td width="50%"><a href="https://github.com/01Petard/Apple-Music-Uploader"><strong>Apple Music Uploader ↗</strong></a><p>将本地歌曲上传到 Apple Music 云端资料库</p><sub>Swift · ★ 1 · 2026‑12‑21</sub></td><td width="50%"><a href="https://github.com/01Petard/TrackFit"><strong>TrackFit ↗</strong></a><p>记录身体变化与日常习惯</p><sub>TypeScript · 2026‑12‑22</sub></td></tr>
-<tr><td width="50%"><a href="https://github.com/01Petard/FocusMask"><strong>FocusMask ↗</strong></a><p>浏览网页时遮挡敏感图片和视频</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/Backflow"><strong>Backflow ↗</strong></a><p>个人与小团队的需求和待办协作</p><sub>Vue · 2026‑12‑18</sub></td></tr>
+<tr><td width="33.33%"><a href="https://github.com/01Petard/blog-vue-vitepress"><strong>blog vue vitepress ↗</strong></a><p>基于VitePress的文档托管项目，以此作为全新的个人知识库</p><sub>JavaScript · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/E-Hentai-Fetcher"><strong>E Hentai Fetcher ↗</strong></a><p>面向 E-Hentai / ExHentai 的第三方图库客户端，提供便捷与增强功能</p><sub>Vue · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/GitGalaxy"><strong>GitGalaxy ↗</strong></a><p>基于开发者代码仓库信息的项目集档案可视化。每一个仓库，都记录着一段开发旅程。</p><sub>TypeScript · 2026‑12‑24</sub></td></tr>
+<tr><td width="33.33%"><a href="https://github.com/01Petard/FocusMask"><strong>FocusMask ↗</strong></a><p>浏览器媒体元素遮挡插件，掌控即时隐私权！</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/blog-star-trail"><strong>blog star trail ↗</strong></a><p>基于Vue的“星轨”+&quot;你的名字&quot;主题博客引导页</p><sub>Vue · 2026‑12‑22</sub></td><td width="33.33%"><a href="https://github.com/01Petard/imageURL"><strong>imageURL ↗</strong></a><p>通过PicGo托管的个人图床</p><sub>HTML · 2026‑12‑22</sub></td></tr>
+<tr><td width="33.33%"><a href="https://github.com/01Petard/TrackFit"><strong>TrackFit ↗</strong></a><p>个人健康信息管理平台。记录身体变化，看见习惯的影响！</p><sub>TypeScript · 2026‑12‑22</sub></td><td width="33.33%"><a href="https://github.com/01Petard/Apple-Music-Uploader"><strong>Apple Music Uploader ↗</strong></a><p>Apple Music 云端资料库歌曲上传工具</p><sub>Swift · ★ 1 · 2026‑12‑21</sub></td><td width="33.33%"><a href="https://github.com/01Petard/Autofill"><strong>Autofill ↗</strong></a><p>浏览器表单辅助填写扩展插件，通过语言生成模型预测并填写表单示例</p><sub>TypeScript · 2026‑12‑18</sub></td></tr>
 </table>
 </div>
 <!-- /projects -->

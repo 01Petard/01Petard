@@ -11,7 +11,7 @@
     <a href="./README.ja.md">日本語</a>
   </p>
 
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;pause=1600&amp;color=9177E3&amp;center=true&amp;vCenter=true&amp;width=460&amp;lines=System.out.println(%22Hello%2C+World!%22)%3B;Backend+Developer;Building+AI+applications;Creating+independent+tools" alt="Hello, World! · Backend developer" />
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;pause=1600&amp;color=9177E3&amp;center=true&amp;vCenter=true&amp;width=460&amp;lines=System.out.println(%22Hello%2C+World!%22)%3B;Software+Developer;Building+AI+applications;Creating+independent+tools" alt="Hello, World! · Software Developer" />
   <br/>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" />
@@ -84,7 +84,7 @@
 </details>
 
 <p align="center">
-  <a href="https://git.bugstack.top/u/01Petard"><picture>
+  <a href="https://git.bugstack.top"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./github-metrics/galaxy-dark.svg" />
     <img width="100%" src="./github-metrics/galaxy.svg" alt="GitGalaxy · 01Petard" />
   </picture></a>
@@ -92,14 +92,14 @@
 
 <img width="100%" src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/hr.gif" alt="" />
 
-## 🚀 精選專案
+## 🚀 最近的專案
 
 <!-- projects -->
 <div align="center">
 <table>
-<tr><td width="50%"><a href="https://github.com/01Petard/GitGalaxy"><strong>GitGalaxy ↗</strong></a><p>互動式程式碼星圖與開發時間軸</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/CodePrism"><strong>CodePrism ↗</strong></a><p>本機 AI 程式碼審查與行內註解</p><sub>Java · 2026‑12‑17</sub></td></tr>
-<tr><td width="50%"><a href="https://github.com/01Petard/Apple-Music-Uploader"><strong>Apple Music Uploader ↗</strong></a><p>將本機歌曲上傳至 Apple Music 雲端資料庫</p><sub>Swift · ★ 1 · 2026‑12‑21</sub></td><td width="50%"><a href="https://github.com/01Petard/TrackFit"><strong>TrackFit ↗</strong></a><p>記錄身體變化與日常習慣</p><sub>TypeScript · 2026‑12‑22</sub></td></tr>
-<tr><td width="50%"><a href="https://github.com/01Petard/FocusMask"><strong>FocusMask ↗</strong></a><p>瀏覽網頁時遮蔽敏感圖片與影片</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="50%"><a href="https://github.com/01Petard/Backflow"><strong>Backflow ↗</strong></a><p>個人與小團隊的需求和待辦協作</p><sub>Vue · 2026‑12‑18</sub></td></tr>
+<tr><td width="33.33%"><a href="https://github.com/01Petard/blog-vue-vitepress"><strong>blog vue vitepress ↗</strong></a><p>基于VitePress的文档托管项目，以此作为全新的个人知识库</p><sub>JavaScript · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/E-Hentai-Fetcher"><strong>E Hentai Fetcher ↗</strong></a><p>面向 E-Hentai / ExHentai 的第三方图库客户端，提供便捷与增强功能</p><sub>Vue · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/GitGalaxy"><strong>GitGalaxy ↗</strong></a><p>基于开发者代码仓库信息的项目集档案可视化。每一个仓库，都记录着一段开发旅程。</p><sub>TypeScript · 2026‑12‑24</sub></td></tr>
+<tr><td width="33.33%"><a href="https://github.com/01Petard/FocusMask"><strong>FocusMask ↗</strong></a><p>浏览器媒体元素遮挡插件，掌控即时隐私权！</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/blog-star-trail"><strong>blog star trail ↗</strong></a><p>基于Vue的“星轨”+&quot;你的名字&quot;主题博客引导页</p><sub>Vue · 2026‑12‑22</sub></td><td width="33.33%"><a href="https://github.com/01Petard/imageURL"><strong>imageURL ↗</strong></a><p>通过PicGo托管的个人图床</p><sub>HTML · 2026‑12‑22</sub></td></tr>
+<tr><td width="33.33%"><a href="https://github.com/01Petard/TrackFit"><strong>TrackFit ↗</strong></a><p>个人健康信息管理平台。记录身体变化，看见习惯的影响！</p><sub>TypeScript · 2026‑12‑22</sub></td><td width="33.33%"><a href="https://github.com/01Petard/Apple-Music-Uploader"><strong>Apple Music Uploader ↗</strong></a><p>Apple Music 云端资料库歌曲上传工具</p><sub>Swift · ★ 1 · 2026‑12‑21</sub></td><td width="33.33%"><a href="https://github.com/01Petard/Autofill"><strong>Autofill ↗</strong></a><p>浏览器表单辅助填写扩展插件，通过语言生成模型预测并填写表单示例</p><sub>TypeScript · 2026‑12‑18</sub></td></tr>
 </table>
 </div>
 <!-- /projects -->

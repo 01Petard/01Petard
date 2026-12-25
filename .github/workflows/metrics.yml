@@ -228,11 +228,19 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Fetch recently updated projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "users/01Petard/repos?type=owner&per_page=100" \
+            | jq -s 'add | map(select(.private == false and .fork == false and .name != "01Petard") | {name, description, language, stargazers_count, pushed_at}) | sort_by(.pushed_at, .name) | reverse | .[:9]' \
+            > recent-projects.json
+
       - name: Generate profile and localized charts
         timeout-minutes: 4
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 .github/profile.py
+        run: python3 .github/profile.py --projects recent-projects.json
       - uses: actions/upload-artifact@v4
         with:
           name: showcase
