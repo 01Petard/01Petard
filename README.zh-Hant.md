@@ -365,7 +365,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="100%" src="./github-metrics/quote.svg" alt="All repairs tend to destroy structure, to increase the entropy and disorder of a system. — Fred Brooks" /></a>
+  <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="100%" src="./github-metrics/quote.svg" alt="An organisation that treats its programmers as morons will soon have programmers that are willing and able to act like morons only. — Bjarne Stroustrup" /></a>
 </p>
 <p align="center"><strong>感謝來訪！</strong></p>
 <img width="100%" src="./img/footer_colorful.svg" alt="Keep creating" />
