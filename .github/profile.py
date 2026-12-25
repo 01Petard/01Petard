@@ -15,6 +15,7 @@ from math import cos, sin, tau
 from random import Random
 from pathlib import Path
 import subprocess
+import unicodedata
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
@@ -245,7 +246,7 @@ def galaxy(repos, featured):
 def articles():
     rows = []
     now = datetime.now(ZoneInfo("Asia/Shanghai"))
-    # 订阅源按发布时间倒序，读取前五篇后关闭连接，避免下载全部正文。
+    # 订阅源按发布时间倒序，读取前八篇后关闭连接，避免下载全部正文。
     with urlopen("https://doc.bugstack.top/feed.xml", timeout=30) as response:
         events = ET.iterparse(response)
         for _, item in events:
@@ -259,21 +260,52 @@ def articles():
             if not now - timedelta(days=60) <= published <= now:
                 continue
             date = published.astimezone(now.tzinfo).date()
-            title = escape(item.findtext("title"))
-            rows.append(f'<li><code>{date}</code>　<a href="https://doc.bugstack.top{escape(path)}">{title}</a></li>')
-            if len(rows) == 5:
+            title = " ".join((item.findtext("title") or "").split())
+            rows.append((date, f"https://doc.bugstack.top{path}", title))
+            if len(rows) == 8:
                 break
-    if not rows:
-        if events.root.find("channel") is None:
-            raise ValueError("RSS 缺少 channel")
-        return ""
-    return "<ul>\n" + "\n".join(rows) + "\n</ul>"
+    if not rows and events.root.find("channel") is None:
+        raise ValueError("RSS 缺少 channel")
+    return rows
+
+
+def clip_title(title, limit=32):
+    """按显示宽度截断标题，全角字符按 2 列计，省略号占 2 列，英文单词不截半。"""
+    width, kept = 0, []
+    for char in title:
+        char_width = 2 if unicodedata.east_asian_width(char) in "WF" else 1
+        if width + char_width > limit - 2:
+            # 截断点落在英文单词内部时，回退到单词之前，避免留下半个单词。
+            if char.isascii() and char.isalnum() and kept and kept[-1].isascii() and kept[-1].isalnum():
+                cut = kept[:]
+                while cut and cut[-1].isascii() and cut[-1].isalnum():
+                    cut.pop()
+                if "".join(cut).strip():
+                    kept = cut
+            return "".join(kept).rstrip() + "…"
+        width += char_width
+        kept.append(char)
+    return title
 
 
 def article_section(news, locale):
     if news is None:
         return ("Articles are temporarily unavailable.", "文章列表暂时无法加载。", "文章列表暫時無法載入。", "現在、記事一覧を取得できません。")[locale]
-    return news or ("No articles published in the past 60 days.", "近 60 天暂无新文章。", "近 60 天暫無新文章。", "過去60日間に公開された記事はありません。")[locale]
+    if not news:
+        return ("No articles published in the past 60 days.", "近 60 天暂无新文章。", "近 60 天暫無新文章。", "過去60日間に公開された記事はありません。")[locale]
+    cells = []
+    for date, url, title in news:
+        label = escape(title, quote=True)
+        # GitHub 的 code 样式会用 break-spaces 覆盖 td 的 nowrap，改用不换行连字符防止日期折行。
+        day = str(date).replace("-", "&#8209;")
+        cells.append(f'<td width="50%" nowrap><code>{day}</code>　'
+                     f'<a href="{escape(url, quote=True)}" title="{label}">{escape(clip_title(title))}</a></td>')
+    rows = []
+    for i in range(0, len(cells), 2):
+        row = cells[i:i+2]
+        # 单数条目补空单元格，保证两栏列宽稳定。
+        rows.append("<tr>" + "".join(row + ['<td width="50%"></td>'] * (2 - len(row))) + "</tr>")
+    return '<div align="center">\n<table>\n' + "\n".join(rows) + "\n</table>\n</div>"
 
 
 def projects(recent):
@@ -325,8 +357,8 @@ if __name__ == "__main__":
         news = None
     for locale, suffix in enumerate(("", ".zh-CN", ".zh-Hant", ".ja")):
         file = Path(f"README{suffix}.md")
-        text = replace(file.read_text(), "projects", projects(recent))
-        text = replace(text, "articles", article_section(news, locale))
+        text = replace(file.read_text(), "articles", article_section(news, locale))
+        text = replace(text, "projects", projects(recent))
         if Path(f"github-metrics/habits{suffix}.svg").exists():
             text = replace(text, "habits", f'<p align="center"><img width="100%" src="./github-metrics/habits{suffix}.svg" alt="Commit habits and achievements" /></p>')
         file.write_text(text)
