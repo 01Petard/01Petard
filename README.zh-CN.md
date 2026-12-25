@@ -365,7 +365,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="600" src="./github-metrics/quote.svg" alt="Simplicity is the soul of efficiency. — Austin Freeman" /></a>
+  <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="100%" src="./github-metrics/quote.svg" alt="All repairs tend to destroy structure, to increase the entropy and disorder of a system. — Fred Brooks" /></a>
 </p>
 <p align="center"><strong>感谢来访！</strong></p>
 <img width="100%" src="./img/footer_colorful.svg" alt="Keep creating" />

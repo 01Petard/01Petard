@@ -241,6 +241,78 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/profile.py --projects recent-projects.json
+
+      - name: Refresh daily quote
+        timeout-minutes: 2
+        run: |
+          python3 - <<'PY'
+          import html
+          import re
+          import subprocess
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          quote_file = Path("github-metrics/quote.svg")
+          api = "https://quotes-github-readme.vercel.app/api?type=horizontal"
+
+          def current_quote(svg):
+              match = re.search(r"<h3>(.*?)</h3>", svg, re.S)
+              return html.unescape(match.group(1)).strip() if match else ""
+
+          def fetch():
+              raw = subprocess.check_output(
+                  ["curl", "--fail", "--silent", "--show-error", "--max-time", "15", api],
+                  text=True,
+              )
+              return tuple(
+                  html.unescape(re.search(rf"<{tag}>(.*?)</{tag}>", raw, re.S).group(1)).strip()
+                  for tag in ("h3", "p")
+              )
+
+          svg = quote_file.read_text()
+          previous = current_quote(svg)
+          try:
+              quote, author = fetch()
+              # 随机接口可能连续返回同一句，最多重试两次以避免刷新无变化。
+              for _ in range(2):
+                  if quote != previous:
+                      break
+                  quote, author = fetch()
+          except (subprocess.CalledProcessError, OSError, AttributeError) as error:
+              print(f"::warning::名言接口不可用，保留现有卡片：{error}")
+              raise SystemExit(0)
+
+          if not quote or not author:
+              print("::warning::名言内容为空，保留现有卡片")
+              raise SystemExit(0)
+
+          svg, h3_count = re.subn(
+              r"(<h3>).*?(</h3>)",
+              lambda m: m.group(1) + html.escape(quote) + m.group(2),
+              svg, count=1, flags=re.S,
+          )
+          svg, p_count = re.subn(
+              r"(<p>).*?(</p>)",
+              lambda m: m.group(1) + html.escape(author) + m.group(2),
+              svg, count=1, flags=re.S,
+          )
+          if not (h3_count and p_count):
+              raise SystemExit("quote.svg 缺少 h3/p 节点")
+          ET.fromstring(svg)
+          quote_file.write_text(svg)
+
+          alt = html.escape(f"{quote} — {author.lstrip('- ').strip()}", quote=True)
+          for file in Path(".").glob("README*.md"):
+              text = file.read_text()
+              text = re.sub(
+                  r'(<img[^>]*src="\./github-metrics/quote\.svg"[^>]*alt=")[^"]*(")',
+                  lambda m: m.group(1) + alt + m.group(2),
+                  text, count=1,
+              )
+              file.write_text(text)
+          print(f"Daily quote: {quote} — {author}")
+          PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: showcase
@@ -251,6 +323,7 @@ jobs:
             github-metrics/habits*.svg
             github-metrics/Repo-*.svg
             github-metrics/Commit-*.svg
+            github-metrics/quote.svg
 
   publish:
     needs: [github-metrics, activity-graph, snake, showcase]
