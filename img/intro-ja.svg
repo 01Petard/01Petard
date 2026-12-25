@@ -14,9 +14,9 @@
       <stop offset="50%" stop-color="#9177E3" stop-opacity=".85"/>
       <stop offset="100%" stop-color="#8FF0CC" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="blobA"><stop offset="0%" stop-color="#C8B5FF" stop-opacity=".38"/><stop offset="100%" stop-color="#C8B5FF" stop-opacity="0"/></radialGradient>
-    <radialGradient id="blobB"><stop offset="0%" stop-color="#8FF0CC" stop-opacity=".32"/><stop offset="100%" stop-color="#8FF0CC" stop-opacity="0"/></radialGradient>
-    <radialGradient id="blobC"><stop offset="0%" stop-color="#FFB18B" stop-opacity=".26"/><stop offset="100%" stop-color="#FFB18B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blobA"><stop offset="0%" stop-color="#C8B5FF" stop-opacity=".42"/><stop offset="100%" stop-color="#C8B5FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blobB"><stop offset="0%" stop-color="#8FF0CC" stop-opacity=".36"/><stop offset="100%" stop-color="#8FF0CC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blobC"><stop offset="0%" stop-color="#FFB18B" stop-opacity=".30"/><stop offset="100%" stop-color="#FFB18B" stop-opacity="0"/></radialGradient>
     <clipPath id="clip"><rect x="10" y="10" width="834" height="244" rx="20"/></clipPath>
   </defs>
   <style>
@@ -31,6 +31,22 @@
     .lead { font: 700 14px 'JetBrains Mono Embedded', 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', Menlo, Consolas, 'Sarasa Mono J', 'Noto Sans Mono CJK JP', 'Hiragino Sans', 'Yu Gothic', monospace; }
     .body { font: 400 13px 'JetBrains Mono Embedded', 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', Menlo, Consolas, 'Sarasa Mono J', 'Noto Sans Mono CJK JP', 'Hiragino Sans', 'Yu Gothic', monospace; }
     .quote { font: italic 400 12px 'JetBrains Mono Embedded', 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, 'Sarasa Mono J', 'Noto Sans Mono CJK JP', 'Hiragino Sans', 'Yu Gothic', monospace; fill: #7c63c9; }
+    .aurora { animation: auroraDrift 23s ease-in-out infinite; }
+    .blob { transform-box: fill-box; transform-origin: center; }
+    .blob-a { animation: breatheA 13s ease-in-out infinite; }
+    .blob-b { animation: breatheB 17s ease-in-out infinite; }
+    .blob-c { animation: breatheC 19s ease-in-out infinite; }
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      18% { transform: translate(95px, -45px); }
+      37% { transform: translate(-70px, 65px); }
+      56% { transform: translate(120px, 55px); }
+      74% { transform: translate(-55px, -70px); }
+      89% { transform: translate(40px, 25px); }
+    }
+    @keyframes breatheA { 0%,100% { transform: scale(.92); opacity: .75; } 45% { transform: scale(1.18); opacity: 1; } }
+    @keyframes breatheB { 0%,100% { transform: scale(1.12); opacity: .9; } 55% { transform: scale(.88); opacity: .65; } }
+    @keyframes breatheC { 0%,100% { transform: scale(.88); opacity: .6; } 40% { transform: scale(1.22); opacity: 1; } }
     .dash { stroke-dasharray: 14 10; animation: drift 9s linear infinite; }
     .spark { animation: pulse 3.4s ease-in-out infinite; }
     .spark2 { animation: pulse 4.6s ease-in-out infinite 1.5s; }
@@ -47,9 +63,11 @@
   </style>
   <rect class="surface" x="10" y="10" width="834" height="244" rx="20"/>
   <g clip-path="url(#clip)">
-    <circle cx="150" cy="30" r="150" fill="url(#blobA)"/>
-    <circle cx="720" cy="225" r="160" fill="url(#blobB)"/>
-    <circle cx="700" cy="30" r="120" fill="url(#blobC)"/>
+    <g class="aurora">
+    <circle class="blob blob-a" cx="150" cy="30" r="150" fill="url(#blobA)"/>
+    <circle class="blob blob-b" cx="720" cy="225" r="160" fill="url(#blobB)"/>
+    <circle class="blob blob-c" cx="700" cy="30" r="120" fill="url(#blobC)"/>
+    </g>
     <g fill="url(#rim)" class="spark">
       <circle cx="72" cy="52" r="2"/><circle cx="782" cy="66" r="1.8"/><circle cx="118" cy="218" r="1.5"/>
     </g>
