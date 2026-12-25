@@ -18,16 +18,7 @@
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/developer.svg" height="225px" />
     <img src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" alt="Coding" />
   </picture>
-  <br/>
-  <table>
-    <tr><td align="center">
-      <h3>こんにちは、こう沢こう（ファン・ザーシャオ）です</h3>
-      <p><strong>プログラミング、デジタルガジェット、ゲームが好きです。</strong><br/>
-      ソフトウェアエンジニアリングとIT・インターネット分野に情熱を持ち、優れた開発者を目指しています。</p>
-      <p><em>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</em></p>
-    </td></tr>
-  </table>
-  <br/>
+  <p align="center"><img width="100%" src="./img/intro-ja.svg" alt="こんにちは、こう沢こう（ファン・ザーシャオ）です" /></p>
   <p>
     <a href="https://www.bugstack.top/"><img src="https://img.shields.io/badge/Website-%E3%83%96%E3%83%AD%E3%82%B0-E3023A?logo=rss&logoColor=FFF&style=flat-square" alt="ブログ" /></a>&nbsp;
     <a href="https://doc.bugstack.top/"><img src="https://img.shields.io/badge/Doc-%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8%E3%83%99%E3%83%BC%E3%82%B9-blue?logo=gitbook&logoColor=FFF&style=flat-square" alt="ナレッジベース" /></a>&nbsp;

@@ -18,17 +18,7 @@
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/developer.svg" height="225px" />
     <img src="https://cdn.jsdelivr.net/gh/sun0225SUN/sun0225SUN/assets/images/coding.gif" alt="Coding" />
   </picture>
-  <br/>
-  <table>
-    <tr><td align="center">
-      <h3>嗨，你好，我是小黄</h3>
-      <p><strong>热爱编程、数码、游戏。</strong><br/>
-      热爱软件工程和 IT 互联网事业，希望能成为一名优秀的开发者。<br/>
-      我们正在让这个世界变得更加美好，通过代码的重复使用和延展构建完美体系。</p>
-      <p><em>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</em></p>
-    </td></tr>
-  </table>
-  <br/>
+  <p align="center"><img width="100%" src="./img/intro-zh-CN.svg" alt="嗨，你好，我是小黄" /></p>
   <p>
     <a href="https://www.bugstack.top/"><img src="https://img.shields.io/badge/Website-博客-E3023A?logo=rss&logoColor=FFF&style=flat-square" alt="博客" /></a>&nbsp;
     <a href="https://doc.bugstack.top/"><img src="https://img.shields.io/badge/Doc-知识库-blue?logo=gitbook&logoColor=FFF&style=flat-square" alt="知识库" /></a>&nbsp;
