@@ -111,7 +111,7 @@
 <!-- projects -->
 <div align="center">
 <table>
-<tr><td width="33.33%"><a href="https://github.com/01Petard/blog-vue-vitepress"><strong>blog vue vitepress ↗</strong></a><p>基于VitePress的文档托管项目，以此作为全新的个人知识库</p><sub>JavaScript · 2026‑12‑25</sub></td><td width="33.33%"><a href="https://github.com/01Petard/imageURL"><strong>imageURL ↗</strong></a><p>通过PicGo托管的个人图床</p><sub>HTML · 2026‑12‑25</sub></td><td width="33.33%"><a href="https://github.com/01Petard/E-Hentai-Fetcher"><strong>E Hentai Fetcher ↗</strong></a><p>面向 E-Hentai / ExHentai 的第三方图库客户端，提供便捷与增强功能</p><sub>Vue · 2026‑12‑24</sub></td></tr>
+<tr><td width="33.33%"><a href="https://github.com/01Petard/E-Hentai-Fetcher"><strong>E Hentai Fetcher ↗</strong></a><p>面向 E-Hentai / ExHentai 的第三方图库客户端，提供便捷与增强功能</p><sub>Vue · 2026‑12‑26</sub></td><td width="33.33%"><a href="https://github.com/01Petard/blog-vue-vitepress"><strong>blog vue vitepress ↗</strong></a><p>基于VitePress的文档托管项目，以此作为全新的个人知识库</p><sub>JavaScript · 2026‑12‑25</sub></td><td width="33.33%"><a href="https://github.com/01Petard/imageURL"><strong>imageURL ↗</strong></a><p>通过PicGo托管的个人图床</p><sub>HTML · 2026‑12‑25</sub></td></tr>
 <tr><td width="33.33%"><a href="https://github.com/01Petard/GitGalaxy"><strong>GitGalaxy ↗</strong></a><p>基于开发者代码仓库信息的项目集档案可视化。每一个仓库，都记录着一段开发旅程。</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/FocusMask"><strong>FocusMask ↗</strong></a><p>浏览器媒体元素遮挡插件，掌控即时隐私权！</p><sub>TypeScript · 2026‑12‑24</sub></td><td width="33.33%"><a href="https://github.com/01Petard/blog-star-trail"><strong>blog star trail ↗</strong></a><p>基于Vue的“星轨”+&quot;你的名字&quot;主题博客引导页</p><sub>Vue · 2026‑12‑22</sub></td></tr>
 <tr><td width="33.33%"><a href="https://github.com/01Petard/TrackFit"><strong>TrackFit ↗</strong></a><p>个人健康信息管理平台。记录身体变化，看见习惯的影响！</p><sub>TypeScript · 2026‑12‑22</sub></td><td width="33.33%"><a href="https://github.com/01Petard/Apple-Music-Uploader"><strong>Apple Music Uploader ↗</strong></a><p>Apple Music 云端资料库歌曲上传工具</p><sub>Swift · ★ 1 · 2026‑12‑21</sub></td><td width="33.33%"><a href="https://github.com/01Petard/Autofill"><strong>Autofill ↗</strong></a><p>浏览器表单辅助填写扩展插件，通过语言生成模型预测并填写表单示例</p><sub>TypeScript · 2026‑12‑18</sub></td></tr>
 </table>
@@ -366,7 +366,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="100%" src="./github-metrics/quote.svg" alt="By understanding a machine-oriented language, the programmer will tend to use a much more efficient method; it is much closer to reality. — Donald Knuth" /></a>
+  <a href="https://github.com/PiyushSuthar/github-readme-quotes"><img width="100%" src="./github-metrics/quote.svg" alt="The purpose of abstraction is not to be vague, but to create a new semantic level in which one can be absolutely precise. — Edsger W. Dijkstra" /></a>
 </p>
 <p align="center"><strong>Thanks for visiting!</strong></p>
 <img width="100%" src="./img/footer_colorful.svg" alt="Keep creating" />

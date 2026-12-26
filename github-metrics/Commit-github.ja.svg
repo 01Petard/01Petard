@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="298" viewBox="0 0 480 298">
-<title>コミット別の言語 · 2,637 コミット</title>
+<title>コミット別の言語 · 2,643 コミット</title>
 <rect x="1" y="1" width="478" height="296" rx="17" fill="#ffffff" stroke="#e3e8f1" stroke-width="1.5"/>
 <g font-family="Arial, sans-serif" fill="#18233b" style="font-variant-numeric:tabular-nums">
 <path d="M2 12H7M17 12H22M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12" transform="translate(20 17)" stroke="#6053cb" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
@@ -7,51 +7,51 @@
 <text x="458" y="35" text-anchor="end" fill="#6053cb" font-size="13" font-weight="bold">全期間</text>
 <path d="M20 54H460M20 252H460" stroke="#e3e8f1"/>
 <circle cx="108" cy="154" r="87" stroke="#e3e8f1" fill="none" stroke-dasharray="1 5"/>
-<text x="108" y="154" text-anchor="middle" font-size="30" font-weight="bold">2,637</text>
+<text x="108" y="154" text-anchor="middle" font-size="30" font-weight="bold">2,643</text>
 <text x="108" y="175" text-anchor="middle" font-size="14" fill="#556681">コミット</text>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#f16469" stroke-width="19" pathLength="100" stroke-dasharray="51.07545 100" stroke-dashoffset="0.00000" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#f16469" stroke-width="19" pathLength="100" stroke-dasharray="50.95802 100" stroke-dashoffset="0.00000" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 80.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#f16469"/>
 <text x="18">HTML</text>
 <text x="172" text-anchor="end" fill="#556681">1,364</text>
-<text x="242" text-anchor="end" font-weight="bold">51.7%</text>
+<text x="242" text-anchor="end" font-weight="bold">51.6%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#ebbe36" stroke-width="19" pathLength="100" stroke-dasharray="19.52444 100" stroke-dashoffset="-51.72545" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#ebbe36" stroke-width="19" pathLength="100" stroke-dasharray="19.47864 100" stroke-dashoffset="-51.60802" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 106.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#ebbe36"/>
 <text x="18">JavaScript</text>
 <text x="172" text-anchor="end" fill="#556681">532</text>
-<text x="242" text-anchor="end" font-weight="bold">20.2%</text>
+<text x="242" text-anchor="end" font-weight="bold">20.1%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#20b694" stroke-width="19" pathLength="100" stroke-dasharray="10.65072 100" stroke-dashoffset="-71.89989" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#20b694" stroke-width="19" pathLength="100" stroke-dasharray="10.85208 100" stroke-dashoffset="-71.73666" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 132.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#20b694"/>
 <text x="18">Vue</text>
-<text x="172" text-anchor="end" fill="#556681">298</text>
-<text x="242" text-anchor="end" font-weight="bold">11.3%</text>
+<text x="172" text-anchor="end" fill="#556681">304</text>
+<text x="242" text-anchor="end" font-weight="bold">11.5%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#f29849" stroke-width="19" pathLength="100" stroke-dasharray="9.05800 100" stroke-dashoffset="-83.20061" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#f29849" stroke-width="19" pathLength="100" stroke-dasharray="9.03596 100" stroke-dashoffset="-83.23874" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 158.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#f29849"/>
 <text x="18">Java</text>
 <text x="172" text-anchor="end" fill="#556681">256</text>
 <text x="242" text-anchor="end" font-weight="bold">9.7%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#488ae8" stroke-width="19" pathLength="100" stroke-dasharray="3.29388 100" stroke-dashoffset="-92.90861" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#488ae8" stroke-width="19" pathLength="100" stroke-dasharray="3.28492 100" stroke-dashoffset="-92.92471" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 184.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#488ae8"/>
 <text x="18">TypeScript</text>
 <text x="172" text-anchor="end" fill="#556681">104</text>
 <text x="242" text-anchor="end" font-weight="bold">3.9%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#4aabc3" stroke-width="19" pathLength="100" stroke-dasharray="0.81911 100" stroke-dashoffset="-96.85248" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#4aabc3" stroke-width="19" pathLength="100" stroke-dasharray="0.81725 100" stroke-dashoffset="-96.85963" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 210.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#4aabc3"/>
 <text x="18">CSS</text>
 <text x="172" text-anchor="end" fill="#556681">27</text>
 <text x="242" text-anchor="end" font-weight="bold">1.0%</text>
 </g>
-<circle cx="108" cy="154" r="71" fill="none" stroke="#98a4bb" stroke-width="19" pathLength="100" stroke-dasharray="1.69890 100" stroke-dashoffset="-97.87637" transform="rotate(-90 108 154)"/>
+<circle cx="108" cy="154" r="71" fill="none" stroke="#98a4bb" stroke-width="19" pathLength="100" stroke-dasharray="1.69504 100" stroke-dashoffset="-97.88120" transform="rotate(-90 108 154)"/>
 <g transform="translate(216 236.0)" font-size="15">
 <rect y="-10" width="10" height="10" rx="3" fill="#98a4bb"/>
 <text x="18">その他</text>
